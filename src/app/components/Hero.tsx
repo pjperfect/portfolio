@@ -168,12 +168,13 @@ export function Hero({ profile }: HeroProps) {
               View My Work <ArrowRight size={15} />
             </button>
             <a
-              href={assets.cv}
+              href={profile.cvUrl ?? undefined}
+              aria-disabled={!profile.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-7 py-3.5 border-[1.5px] border-accent/50 rounded-lg text-accent font-body text-[15px] font-semibold no-underline transition-all duration-200 hover:bg-accent/10 hover:border-accent"
             >
-              <Download size={15} /> View CV
+              <Download size={15} /> {profile.cvLabel}
             </a>
           </div>
 

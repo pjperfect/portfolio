@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, Download } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { assets } from '@/config/assets';
+import { getProfileByPath, profiles } from '@/config/profiles';
 import { scrollToId, scrollToTop } from './ui/scroll';
 
 function useScrollState() {
@@ -11,7 +11,8 @@ function useScrollState() {
   useEffect(() => {
     let ticking = false;
     const update = () => {
-      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+      const { scrollTop, scrollHeight, clientHeight } =
+        document.documentElement;
       const total = scrollHeight - clientHeight;
       setProgress(total > 0 ? (scrollTop / total) * 100 : 0);
       setScrolled(scrollTop > 20);
@@ -31,13 +32,17 @@ function useScrollState() {
   return { progress, scrolled };
 }
 
-const navLinks = ['About', 'Skills', 'Projects', 'Experience', 'Freelance', 'Creative Work', 'Contact'];
-
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const isDetailPage = location.pathname !== '/';
+  const isDetailPage = location.pathname === '/projects/camera-slider';
+
+  const profile = isDetailPage
+    ? profiles.electrical
+    : getProfileByPath(location.pathname);
+
+  const navLinks = profile.navigation;
   const { progress, scrolled } = useScrollState();
 
   useEffect(() => {
@@ -47,13 +52,15 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const scrollTo = (section: string) => {
-    const id = section.toLowerCase().replace(' ', '-');
+  const scrollTo = (sectionId: string) => {
     if (isDetailPage) {
-      navigate('/', { state: { scrollToId: id } });
+      navigate(profile.path, {
+        state: { scrollToId: sectionId },
+      });
     } else {
-      scrollToId(id);
+      scrollToId(sectionId);
     }
+
     setMenuOpen(false);
   };
 
@@ -61,7 +68,9 @@ export function Navbar() {
     <>
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'bg-surface/95 backdrop-blur-md' : 'bg-surface/10 backdrop-blur-[2px]'
+          scrolled
+            ? 'bg-surface/95 backdrop-blur-md'
+            : 'bg-surface/10 backdrop-blur-[2px]'
         }`}
       >
         <div
@@ -76,30 +85,33 @@ export function Navbar() {
 
         <div className="max-w-[1280px] mx-auto px-6 flex items-center justify-between h-16">
           <button
-            onClick={() => (isDetailPage ? navigate('/') : scrollToTop())}
+            onClick={() =>
+              isDetailPage ? navigate(profile.path) : scrollToTop()
+            }
             className="font-display font-extrabold text-2xl text-accent bg-transparent border-none cursor-pointer tracking-wide"
           >
             PJOle
           </button>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden xl:flex items-center gap-5">
             {navLinks.map((link) => (
               <button
-                key={link}
-                onClick={() => scrollTo(link)}
+                key={link.sectionId}
+                onClick={() => scrollTo(link.sectionId)}
                 className="font-body text-sm text-text bg-transparent border-none cursor-pointer transition-colors duration-200 hover:text-accent"
               >
-                {link}
+                {link.label}
               </button>
             ))}
             <a
-              href={assets.cv}
+              href={profile.cvUrl ?? undefined}
+              aria-disabled={!profile.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-4 py-2 border-[1.5px] border-accent rounded-lg text-accent font-body text-sm no-underline transition-all duration-200 hover:bg-accent hover:text-white"
             >
               <Download size={14} />
-              View CV
+              {profile.cvLabel}
             </a>
           </div>
 
@@ -107,7 +119,7 @@ export function Navbar() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
-            className="md:hidden bg-transparent border-none text-text cursor-pointer"
+            className="xl:hidden bg-transparent border-none text-text cursor-pointer"
           >
             <div className="relative w-6 h-6">
               <Menu
@@ -141,21 +153,22 @@ export function Navbar() {
         </button>
         {navLinks.map((link) => (
           <button
-            key={link}
-            onClick={() => scrollTo(link)}
+            key={link.sectionId}
+            onClick={() => scrollTo(link.sectionId)}
             className="font-body text-base text-text bg-transparent border-none cursor-pointer text-left py-3 border-b border-white/5"
           >
-            {link}
+            {link.label}
           </button>
         ))}
         <a
-          href={assets.cv}
+          href={profile.cvUrl ?? undefined}
+          aria-disabled={!profile.cvUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-auto flex items-center justify-center gap-1.5 px-4 py-3 border-[1.5px] border-accent rounded-lg text-accent font-body text-sm no-underline"
         >
           <Download size={14} />
-          View CV
+          {profile.cvLabel}
         </a>
       </div>
 
