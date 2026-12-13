@@ -5,6 +5,8 @@ import { Tag } from './ui/Tag';
 import { scrollToId } from './ui/scroll';
 import { assets } from '@/config/assets';
 import { contact, emailHref } from '@/config/contact';
+import { ProfileSwitcher } from './ProfileSwitcher';
+import type { Profile } from '@/config/profiles/types';
 
 const roles = [
   'Software Engineer',
@@ -28,7 +30,11 @@ const socialLinks = [
   },
 ];
 
-export function Hero() {
+interface HeroProps {
+  profile: Profile;
+}
+
+export function Hero({ profile }: HeroProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -187,8 +193,8 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="flex-shrink-0 order-1 md:order-2">
-          <div className="relative">
+        <div className="flex-shrink-0 order-1 md:order-2 flex flex-col items-center w-full max-w-[320px]">
+          <div className="relative w-[200px] h-[200px] md:w-[280px] md:h-[280px]">
             <div className="absolute -inset-1 md:-inset-1.5 rounded-full animate-spin-ring opacity-60 [background:conic-gradient(from_0deg,#0D7377,transparent_60%,#0D7377)]" />
             <div className="relative w-[200px] h-[200px] md:w-[280px] md:h-[280px] rounded-full border-[3px] border-accent/60 p-1 bg-bg">
               <img
@@ -198,6 +204,7 @@ export function Hero() {
               />
             </div>
           </div>
+          <ProfileSwitcher activeProfile={profile.id} />
         </div>
       </div>
 
