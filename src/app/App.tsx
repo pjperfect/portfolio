@@ -2,58 +2,29 @@ import {
   HashRouter as Router,
   Routes,
   Route,
+  Navigate,
   useLocation,
 } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Skills } from './components/Skills';
-import { Projects } from './components/Projects';
-import { Experience } from './components/Experience';
-import { Gigs } from './components/Gigs';
-import { CreativeWork } from './components/CreativeWork';
-import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { CookieConsent } from './components/CookieConsent';
 import { CameraSliderDetail } from './components/camera-slider-detail/CameraSliderDetail';
-import { scrollToId } from './components/ui/scroll';
+import { ProfilePage } from './pages/ProfilePage';
+import { defaultProfile, profileList } from '@/config/profiles';
 
 type NavState = { scrollToId?: string } | null;
-
-function HomePage() {
-  const location = useLocation();
-
-  useEffect(() => {
-    const state = location.state as NavState;
-    if (state?.scrollToId) {
-      scrollToId(state.scrollToId);
-    }
-  }, [location.state]);
-
-  return (
-    <>
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Experience />
-      <Gigs />
-      <CreativeWork />
-      <Contact />
-    </>
-  );
-}
 
 function ScrollToTop() {
   const location = useLocation();
 
   useEffect(() => {
     const state = location.state as NavState;
+
     if (!state?.scrollToId) {
       window.scrollTo(0, 0);
     }
-  }, [location.pathname]);
+  }, [location.pathname, location.state]);
 
   return null;
 }
@@ -64,26 +35,47 @@ export default function App() {
       if ((e.target as HTMLElement).closest('img, picture, video'))
         e.preventDefault();
     };
+
     document.addEventListener('contextmenu', block);
     document.addEventListener('dragstart', block);
+
     return () => {
       document.removeEventListener('contextmenu', block);
       document.removeEventListener('dragstart', block);
     };
   }, []);
-  
+
   return (
     <Router>
       <div className="bg-bg min-h-screen">
         <Navbar />
         <ScrollToTop />
+
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route
+            path="/"
+            element={<ProfilePage profile={defaultProfile} />}
+          />
+
+          {profileList.map((profile) => (
+            <Route
+              key={profile.id}
+              path={profile.path}
+              element={<ProfilePage profile={profile} />}
+            />
+          ))}
+
           <Route
             path="/projects/camera-slider"
             element={<CameraSliderDetail />}
           />
+
+          <Route
+            path="*"
+            element={<Navigate to="/" replace />}
+          />
         </Routes>
+
         <Footer />
         <CookieConsent />
       </div>
