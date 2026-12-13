@@ -7,6 +7,7 @@ import {
   Palette,
   Check,
   ChevronDown,
+  Layers,
   type LucideIcon,
 } from 'lucide-react';
 import { profiles, profileList } from '@/config/profiles';
@@ -23,9 +24,7 @@ interface ProfileSwitcherProps {
   activeProfile: ProfileId;
 }
 
-export function ProfileSwitcher({
-  activeProfile,
-}: ProfileSwitcherProps) {
+export function ProfileSwitcher({ activeProfile }: ProfileSwitcherProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const currentProfile = profiles[activeProfile];
@@ -58,9 +57,7 @@ export function ProfileSwitcher({
 
         <Check
           size={15}
-          className={`shrink-0 ${
-            isActive ? 'visible' : 'invisible'
-          }`}
+          className={`shrink-0 ${isActive ? 'visible' : 'invisible'}`}
           aria-hidden="true"
         />
       </Link>
@@ -72,14 +69,22 @@ export function ProfileSwitcher({
       aria-label="Professional profiles"
       className="w-full max-w-[320px] mx-auto mt-8"
     >
-      <p className="font-body text-xs text-text-dim text-center mb-3">
-        Explore my professional profiles
-      </p>
+      <div className="mb-5">
+        <div className="flex items-center justify-center gap-3 mb-3">
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-accent/60" />
+
+          <Layers size={18} className="text-accent" />
+
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-accent/60" />
+        </div>
+
+        <p className="font-display text-accent text-xs font-semibold uppercase tracking-[2px] text-center">
+          Professional Profiles
+        </p>
+      </div>
 
       {/* Desktop profile selector */}
-      <div className="hidden md:flex flex-col gap-2">
-        {profileLinks}
-      </div>
+      <div className="hidden md:flex flex-col gap-2">{profileLinks}</div>
 
       {/* Mobile profile selector */}
       <div className="relative md:hidden">
@@ -114,9 +119,7 @@ export function ProfileSwitcher({
             p-2 rounded-lg border border-accent/25
             bg-bg shadow-xl z-30"
         >
-          <div className="flex flex-col gap-2">
-            {profileLinks}
-          </div>
+          <div className="flex flex-col gap-2">{profileLinks}</div>
         </div>
       </div>
     </nav>

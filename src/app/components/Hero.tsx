@@ -1,19 +1,18 @@
 import { useEffect, useRef } from 'react';
-import { Github, Linkedin, Mail, Download, ArrowRight } from 'lucide-react';
+import {
+  Github,
+  Linkedin,
+  Mail,
+  Download,
+  ArrowRight,
+  MapPin,
+} from 'lucide-react';
 import { WhatsAppIcon } from './icons/WhatsAppIcon';
-import { Tag } from './ui/Tag';
 import { scrollToId } from './ui/scroll';
 import { assets } from '@/config/assets';
 import { contact, emailHref } from '@/config/contact';
 import { ProfileSwitcher } from './ProfileSwitcher';
 import type { Profile } from '@/config/profiles/types';
-
-const roles = [
-  'Software Engineer',
-  'Electrical & Electronics Engineer',
-  'Media Graphics & Motion Designer',
-  'Live Streamer',
-];
 
 const socialLinks = [
   { icon: <Github size={17} />, href: contact.githubUrl, label: 'GitHub' },
@@ -124,40 +123,25 @@ export function Hero({ profile }: HeroProps) {
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-6 pt-24 pb-14 w-full flex flex-col md:flex-row items-center gap-9 md:gap-16">
         <div className="flex-1 order-2 md:order-1 text-center md:text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-success/35 bg-success/[0.07] mb-6">
-            <span className="w-2 h-2 rounded-full bg-success block animate-avail-pulse" />
-            <span className="font-body text-xs text-success tracking-wide font-medium">
-              {contact.location}
-            </span>
-          </div>
-
           <h1 className="font-display font-extrabold text-white leading-[1.08] mb-5 text-[42px] md:text-[72px]">
             Philip <span className="text-accent">Olembo</span>
           </h1>
 
-          <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-6">
-            {roles.map((r) => (
-              <Tag
-                key={r}
-                variant="outline"
-                className="text-text border-accent/45 bg-accent/[0.08]"
-              >
-                {r}
-              </Tag>
-            ))}
+          <div className="flex items-center justify-center md:justify-start gap-2 text-text-dim font-body text-sm mb-6">
+            <MapPin size={15} />
+            <span>{contact.location}</span>
           </div>
 
           <p className="font-body text-text text-base leading-[1.75] mb-9 max-w-[700px] opacity-85 mx-auto md:mx-0">
-            Full-stack software engineer with a background in Electrical and
-            Electronics Engineering and several years of experience in live
-            event production and graphic design. Builds and deploys web
-            applications using React, Node.js, Express, Python, Flask and
-            PostgreSQL, with REST API design and JWT-based authentication.
-            Delivered a production-grade creative space booking platform with
-            M-Pesa and PayPal payments, Google OAuth, interactive 360-degree
-            space visualisation and secure cloud asset delivery through AWS S3.
-            Experienced in Git-based team collaboration, agile sprints and
-            deployment on Vercel and Render.
+            {profile.description} in Electrical and Electronics Engineering and
+            several years of experience in live event production and graphic
+            design. Builds and deploys web applications using React, Node.js,
+            Express, Python, Flask and PostgreSQL, with REST API design and
+            JWT-based authentication. Delivered a production-grade creative
+            space booking platform with M-Pesa and PayPal payments, Google
+            OAuth, interactive 360-degree space visualisation and secure cloud
+            asset delivery through AWS S3. Experienced in Git-based team
+            collaboration, agile sprints and deployment on Vercel and Render.
           </p>
 
           <div className="flex justify-center md:justify-start gap-3.5 flex-wrap mb-9">
