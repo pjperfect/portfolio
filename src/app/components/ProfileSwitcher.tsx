@@ -40,7 +40,7 @@ export function ProfileSwitcher({ activeProfile }: ProfileSwitcherProps) {
         to={profile.path}
         onClick={() => setIsOpen(false)}
         aria-current={isActive ? 'page' : undefined}
-        className={`flex min-h-[56px] items-center gap-3 px-4 py-3
+        className={`flex min-h-14 items-center gap-3 px-4 py-3
           rounded-lg border font-body text-sm
           no-underline transition-colors duration-200
           ${
@@ -71,11 +71,11 @@ export function ProfileSwitcher({ activeProfile }: ProfileSwitcherProps) {
     >
       <div className="mb-5">
         <div className="flex items-center justify-center gap-3 mb-3">
-          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-accent/60" />
+          <span className="h-px flex-1 bg-linear-to-r from-transparent to-accent/60" />
 
           <Layers size={18} className="text-accent" />
 
-          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-accent/60" />
+          <span className="h-px flex-1 bg-linear-to-l from-transparent to-accent/60" />
         </div>
 
         <p className="font-display text-accent text-xs font-semibold uppercase tracking-[2px] text-center">
@@ -93,7 +93,7 @@ export function ProfileSwitcher({ activeProfile }: ProfileSwitcherProps) {
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
           aria-controls="mobile-profile-options"
-          className="flex w-full min-h-[56px] items-center gap-3
+          className="flex w-full min-h-14 items-center gap-3
             px-4 py-3 rounded-lg border border-accent
             bg-accent text-white font-body text-sm
             cursor-pointer"

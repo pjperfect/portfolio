@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import emailjs from '@emailjs/browser';
-import { Github, Linkedin, Mail, Send, MapPin } from 'lucide-react';
+import { Mail, Send, MapPin } from 'lucide-react';
 import { WhatsAppIcon } from './icons/WhatsAppIcon';
 import { contact, emailHref } from '@/config/contact';
 import { SectionHeading } from './ui/SectionHeading';
 import { fadeUp, staggerContainer, viewportOnce } from './ui/motion';
+import { GitHubIcon } from './icons/GitHubIcon';
+import { LinkedInIcon } from './icons/LinkedInIcon';
 
 const cards = [
   {
@@ -15,13 +17,13 @@ const cards = [
     href: emailHref,
   },
   {
-    icon: <Linkedin size={22} />,
+    icon: <LinkedInIcon size={22} />,
     label: 'LinkedIn',
     value: `linkedin.com/in/${contact.linkedinHandle}`,
     href: contact.linkedinUrl,
   },
   {
-    icon: <Github size={22} />,
+    icon: <GitHubIcon size={22} />,
     label: 'GitHub',
     value: `github.com/${contact.githubHandle}`,
     href: contact.githubUrl,
@@ -110,7 +112,7 @@ export function Contact() {
         whileInView="show"
         viewport={viewportOnce}
         variants={staggerContainer}
-        className="max-w-[920px] mx-auto"
+        className="max-w-230 mx-auto"
       >
         <SectionHeading
           title="Contact"
@@ -146,7 +148,7 @@ export function Contact() {
                 rel="noopener noreferrer"
                 className="flex flex-col items-center gap-2.5 bg-surface rounded-[10px] px-5 py-6 no-underline border border-accent/15 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_32px_rgba(13,115,119,0.2)] hover:border-accent/40"
               >
-                <span className="w-[46px] h-[46px] rounded-[10px] bg-accent/[0.12] border border-accent/25 flex items-center justify-center text-accent">
+                <span className="w-11.5 h-11.5 rounded-[10px] bg-accent/12 border border-accent/25 flex items-center justify-center text-accent">
                   {c.icon}
                 </span>
                 <p className="font-display font-bold text-white text-sm">
@@ -171,7 +173,7 @@ export function Contact() {
         <motion.form
           variants={fadeUp}
           onSubmit={handleSubmit}
-          className="flex flex-col gap-[18px]"
+          className="flex flex-col gap-4.5"
         >
           <input
             type="text"
@@ -181,9 +183,9 @@ export function Contact() {
             tabIndex={-1}
             autoComplete="off"
             aria-hidden="true"
-            className="absolute -left-[9999px] w-px h-px opacity-0 overflow-hidden"
+            className="absolute left-[-9999px] w-px h-px opacity-0 overflow-hidden"
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-[18px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4.5">
             <div>
               <label className={labelStyle}>Your Name</label>
               <input
@@ -229,7 +231,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={sending}
-              className={`flex items-center gap-2 px-8 py-[13px] text-white border-none rounded-lg font-body text-[15px] font-semibold transition-all duration-200 shadow-[0_4px_16px_rgba(13,115,119,0.3)] ${
+              className={`flex items-center gap-2 px-8 py-3.25 text-white border-none rounded-lg font-body text-[15px] font-semibold transition-all duration-200 shadow-[0_4px_16px_rgba(13,115,119,0.3)] ${
                 sent ? 'bg-[#1a7a4a]' : 'bg-accent hover:bg-accent-dark'
               } ${sending ? 'cursor-wait opacity-70' : 'cursor-pointer'}`}
             >

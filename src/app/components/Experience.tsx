@@ -164,8 +164,8 @@ function TimelineCard({
 }) {
   return (
     <motion.div variants={fadeUp} className="flex gap-4 mb-8 relative">
-      <div className="flex flex-col items-center flex-shrink-0">
-        <div className="w-3 h-3 rounded-full bg-accent border-2 border-surface flex-shrink-0 mt-1.5 z-10" />
+      <div className="flex flex-col items-center shrink-0">
+        <div className="w-3 h-3 rounded-full bg-accent border-2 border-surface shrink-0 mt-1.5 z-10" />
         <div className="flex-1 w-0.5 bg-accent/25 mt-1" />
       </div>
       <div className="flex-1 bg-bg rounded-lg px-5 pt-5 pb-4 border-t-[3px] border-accent mb-1 transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_8px_28px_rgba(13,115,119,0.2)]">
@@ -196,7 +196,7 @@ function TimelineCard({
             <Tag
               key={tag}
               variant="outline"
-              className="px-2.5 py-[3px] text-[11px]"
+              className="px-2.5 py-0.75 text-[11px]"
             >
               {tag}
             </Tag>
@@ -232,7 +232,7 @@ export function Experience() {
         whileInView="show"
         viewport={viewportOnce}
         variants={staggerContainer}
-        className="max-w-[1280px] mx-auto"
+        className="max-w-7xl mx-auto"
       >
         <SectionHeading
           title="Work Experience & Education"

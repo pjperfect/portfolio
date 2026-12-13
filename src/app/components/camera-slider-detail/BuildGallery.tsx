@@ -11,7 +11,7 @@ export function BuildGallery() {
         {photos.map(({ src, caption }, index) => (
           <div
             key={caption}
-            className="min-w-[320px] h-60 rounded-lg overflow-hidden relative flex-shrink-0"
+            className="min-w-[320px] h-60 rounded-lg overflow-hidden relative shrink-0"
           >
             <picture>
               <source type="image/webp" srcSet={src.srcSet} sizes="320px" />

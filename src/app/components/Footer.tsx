@@ -1,19 +1,29 @@
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { WhatsAppIcon } from './icons/WhatsAppIcon';
 import { contact, emailHref } from '@/config/contact';
 import { scrollToTop } from './ui/scroll';
+import { GitHubIcon } from './icons/GitHubIcon';
+import { LinkedInIcon } from './icons/LinkedInIcon';
 
 const socials = [
-  { icon: <Github size={16} />, href: contact.githubUrl, label: 'GitHub' },
-  { icon: <Linkedin size={16} />, href: contact.linkedinUrl, label: 'LinkedIn' },
+  { icon: <GitHubIcon size={16} />, href: contact.githubUrl, label: 'GitHub' },
+  {
+    icon: <LinkedInIcon size={16} />,
+    href: contact.linkedinUrl,
+    label: 'LinkedIn',
+  },
   { icon: <Mail size={16} />, href: emailHref, label: 'Email' },
-  { icon: <WhatsAppIcon size={16} />, href: contact.whatsappHref, label: 'WhatsApp' },
+  {
+    icon: <WhatsAppIcon size={16} />,
+    href: contact.whatsappHref,
+    label: 'WhatsApp',
+  },
 ];
 
 export function Footer() {
   return (
     <footer className="bg-surface border-t border-white/20 px-6 py-8">
-      <div className="max-w-[1280px] mx-auto">
+      <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between flex-wrap gap-4 mb-4">
           <button
             onClick={scrollToTop}
@@ -29,7 +39,7 @@ export function Footer() {
                 title={label}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-[34px] h-[34px] rounded-full border-[1.5px] border-accent/40 flex items-center justify-center text-text no-underline transition-all duration-200 hover:border-accent hover:text-accent hover:bg-accent/10"
+                className="w-8.5 h-8.5 rounded-full border-[1.5px] border-accent/40 flex items-center justify-center text-text no-underline transition-all duration-200 hover:border-accent hover:text-accent hover:bg-accent/10"
               >
                 {icon}
               </a>

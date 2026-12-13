@@ -1,9 +1,10 @@
 import { motion } from 'motion/react';
-import { Github, ExternalLink, ArrowRight } from 'lucide-react';
+import { ExternalLink, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Tag } from './ui/Tag';
 import { SectionHeading } from './ui/SectionHeading';
 import { fadeUp, staggerContainer, viewportOnce } from './ui/motion';
+import { GitHubIcon } from './icons/GitHubIcon';
 
 type Project = {
   title: string;
@@ -47,7 +48,8 @@ const projects: Project[] = [
       'Vercel',
       'Render',
     ],
-    github: 'https://github.com/mongaremetrine5-stack/VISION360-CLIENT-FRONTEND',
+    github:
+      'https://github.com/mongaremetrine5-stack/VISION360-CLIENT-FRONTEND',
     live: 'https://vision-360-client-frontend.vercel.app/',
     award: null,
     detailPage: null,
@@ -104,7 +106,14 @@ const projects: Project[] = [
     subtitle: 'Technical Interview Exercise — Africa Tech Space',
     description:
       'Debug, review and extend a small team task-tracker API as part of the Africa Tech Space software engineering internship interview.',
-    stack: ['Node.js', 'Express', 'REST API', 'JSON file storage', 'Git', 'GitHub'],
+    stack: [
+      'Node.js',
+      'Express',
+      'REST API',
+      'JSON file storage',
+      'Git',
+      'GitHub',
+    ],
     github: 'https://github.com/pjperfect/taskflow',
     live: null,
     award: null,
@@ -130,7 +139,7 @@ function FeaturedLinks({
           title="GitHub"
           className="flex items-center gap-1.5 px-4 py-2 border-[1.5px] border-accent/40 rounded-lg text-text font-body text-[13px] no-underline transition-all duration-200 hover:border-accent hover:text-accent"
         >
-          <Github size={15} /> Code
+          <GitHubIcon size={15} /> Code
         </a>
       )}
       {live && (
@@ -165,7 +174,7 @@ function ProjectLinks({
           onClick={(e) => e.stopPropagation()}
           className="flex items-center gap-1.5 text-text-dim text-[13px] font-body no-underline transition-colors duration-200 hover:text-accent"
         >
-          <Github size={15} /> Code
+          <GitHubIcon size={15} /> Code
         </a>
       )}
       {live && (
@@ -196,9 +205,9 @@ function ProjectCard({ project }: { project: Project }) {
     >
       {featured ? (
         <>
-          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-accent via-accent-light to-accent" />
+          <div className="absolute top-0 left-0 right-0 h-0.75 bg-linear-to-r from-accent via-accent-light to-accent" />
           <div
-            className="absolute -top-16 -right-16 w-[300px] h-[300px] rounded-full pointer-events-none"
+            className="absolute -top-16 -right-16 w-75 h-75 rounded-full pointer-events-none"
             style={{
               background:
                 'radial-gradient(circle, rgba(13,115,119,0.08) 0%, transparent 70%)',
@@ -206,7 +215,7 @@ function ProjectCard({ project }: { project: Project }) {
           />
           <div className="flex items-start justify-between flex-wrap gap-4 mb-1">
             <div>
-              <span className="inline-block px-2.5 py-[3px] bg-accent/[0.18] border border-accent/40 rounded-full text-accent font-body text-[11px] font-semibold tracking-wide mb-3">
+              <span className="inline-block px-2.5 py-0.75 bg-accent/18 border border-accent/40 rounded-full text-accent font-body text-[11px] font-semibold tracking-wide mb-3">
                 Featured Project
               </span>
               <h3 className="font-display font-extrabold text-white text-[28px] mb-1 leading-[1.1]">
@@ -218,7 +227,7 @@ function ProjectCard({ project }: { project: Project }) {
             </div>
             <FeaturedLinks github={project.github} live={project.live} />
           </div>
-          <p className="font-body text-text text-[15px] leading-[1.75] max-w-[820px] mb-6 flex-1 opacity-85">
+          <p className="font-body text-text text-[15px] leading-[1.75] max-w-205 mb-6 flex-1 opacity-85">
             {project.description}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -281,7 +290,7 @@ export function Projects() {
         whileInView="show"
         viewport={viewportOnce}
         variants={staggerContainer}
-        className="max-w-[1280px] mx-auto"
+        className="max-w-7xl mx-auto"
       >
         <SectionHeading
           title="Projects"
@@ -294,7 +303,11 @@ export function Projects() {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-12 gap-5"
         >
           {projects.map((project) => (
-            <motion.div key={project.title} variants={fadeUp} className={project.span}>
+            <motion.div
+              key={project.title}
+              variants={fadeUp}
+              className={project.span}
+            >
               {project.detailPage ? (
                 <Link
                   to={project.detailPage}

@@ -1,23 +1,18 @@
 import { useEffect, useRef } from 'react';
-import {
-  Github,
-  Linkedin,
-  Mail,
-  Download,
-  ArrowRight,
-  MapPin,
-} from 'lucide-react';
+import { Mail, Download, ArrowRight, MapPin } from 'lucide-react';
 import { WhatsAppIcon } from './icons/WhatsAppIcon';
 import { scrollToId } from './ui/scroll';
 import { assets } from '@/config/assets';
 import { contact, emailHref } from '@/config/contact';
 import { ProfileSwitcher } from './ProfileSwitcher';
 import type { Profile } from '@/config/profiles/types';
+import { GitHubIcon } from './icons/GitHubIcon';
+import { LinkedInIcon } from './icons/LinkedInIcon';
 
 const socialLinks = [
-  { icon: <Github size={17} />, href: contact.githubUrl, label: 'GitHub' },
+  { icon: <GitHubIcon size={17} />, href: contact.githubUrl, label: 'GitHub' },
   {
-    icon: <Linkedin size={17} />,
+    icon: <LinkedInIcon size={17} />,
     href: contact.linkedinUrl,
     label: 'LinkedIn',
   },
@@ -109,7 +104,7 @@ export function Hero({ profile }: HeroProps) {
       className="relative min-h-screen bg-bg flex items-center overflow-hidden"
     >
       <div
-        className="hidden md:block absolute right-[12%] top-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full pointer-events-none"
+        className="hidden md:block absolute right-[12%] top-1/2 -translate-y-1/2 w-100 h-100 rounded-full pointer-events-none"
         style={{
           background:
             'radial-gradient(circle, rgba(13,115,119,0.12) 0%, transparent 70%)',
@@ -121,7 +116,7 @@ export function Hero({ profile }: HeroProps) {
         className="absolute inset-0 w-full h-full opacity-70"
       />
 
-      <div className="relative z-10 max-w-[1280px] mx-auto px-6 pt-24 pb-14 w-full flex flex-col md:flex-row items-center gap-9 md:gap-16">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-14 w-full flex flex-col md:flex-row items-center gap-9 md:gap-16">
         <div className="flex-1 order-2 md:order-1 text-center md:text-left">
           <h1 className="font-display font-extrabold text-white leading-[1.08] mb-5 text-[42px] md:text-[72px]">
             Philip <span className="text-accent">Olembo</span>
@@ -132,7 +127,7 @@ export function Hero({ profile }: HeroProps) {
             <span>{contact.location}</span>
           </div>
 
-          <p className="font-body text-text text-base leading-[1.75] mb-9 max-w-[700px] opacity-85 mx-auto md:mx-0">
+          <p className="font-body text-text text-base leading-[1.75] mb-9 max-w-175 opacity-85 mx-auto md:mx-0">
             {profile.description} in Electrical and Electronics Engineering and
             several years of experience in live event production and graphic
             design. Builds and deploys web applications using React, Node.js,
@@ -178,10 +173,10 @@ export function Hero({ profile }: HeroProps) {
           </div>
         </div>
 
-        <div className="flex-shrink-0 order-1 md:order-2 flex flex-col items-center w-full max-w-[320px]">
-          <div className="relative w-[200px] h-[200px] md:w-[280px] md:h-[280px]">
+        <div className="shrink-0 order-1 md:order-2 flex flex-col items-center w-full max-w-[320px]">
+          <div className="relative w-50 h-50 md:w-70 md:h-70">
             <div className="absolute -inset-1 md:-inset-1.5 rounded-full animate-spin-ring opacity-60 [background:conic-gradient(from_0deg,#0D7377,transparent_60%,#0D7377)]" />
-            <div className="relative w-[200px] h-[200px] md:w-[280px] md:h-[280px] rounded-full border-[3px] border-accent/60 p-1 bg-bg">
+            <div className="relative w-50 h-50 md:w-70 md:h-70 rounded-full border-[3px] border-accent/60 p-1 bg-bg">
               <img
                 src={assets.profilePhoto}
                 alt="Philip Olembo"
@@ -196,7 +191,7 @@ export function Hero({ profile }: HeroProps) {
       <button
         onClick={() => scrollToId('about')}
         aria-label="Scroll to About section"
-        className="hidden md:flex absolute z-20 bottom-8 left-1/2 -translate-x-1/2 bg-transparent border-[1.5px] border-accent/30 rounded-full text-accent cursor-pointer px-[18px] py-2 items-center gap-1.5 font-body text-[11px] tracking-[1.5px] uppercase transition-all duration-200 animate-fade-float hover:bg-accent/10 hover:border-accent"
+        className="hidden md:flex absolute z-20 bottom-8 left-1/2 -translate-x-1/2 bg-transparent border-[1.5px] border-accent/30 rounded-full text-accent cursor-pointer px-4.5 py-2 items-center gap-1.5 font-body text-[11px] tracking-[1.5px] uppercase transition-all duration-200 animate-fade-float hover:bg-accent/10 hover:border-accent"
       >
         Scroll
       </button>

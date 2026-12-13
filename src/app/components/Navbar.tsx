@@ -74,16 +74,16 @@ export function Navbar() {
         }`}
       >
         <div
-          className={`absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent transition-opacity duration-300 ${
+          className={`absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-accent/60 to-transparent transition-opacity duration-300 ${
             scrolled ? 'opacity-100' : 'opacity-40'
           }`}
         />
         <div
-          className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-accent to-accent-light transition-[width] duration-100 ease-linear rounded-r"
+          className="absolute bottom-0 left-0 h-0.5 bg-linear-to-r from-accent to-accent-light transition-[width] duration-100 ease-linear rounded-r"
           style={{ width: `${progress}%` }}
         />
 
-        <div className="max-w-[1280px] mx-auto px-6 flex items-center justify-between h-16">
+        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
           <button
             onClick={() =>
               isDetailPage ? navigate(profile.path) : scrollToTop()
@@ -140,7 +140,7 @@ export function Navbar() {
       </nav>
 
       <div
-        className={`fixed top-0 right-0 bottom-0 w-3/5 overflow-y-auto overscroll-contain bg-surface z-[100] flex flex-col gap-2 px-8 pt-20 pb-8 transition-transform duration-300 ease-out ${
+        className={`fixed top-0 right-0 bottom-0 w-3/5 overflow-y-auto overscroll-contain bg-surface z-100 flex flex-col gap-2 px-8 pt-20 pb-8 transition-transform duration-300 ease-out ${
           menuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -175,7 +175,7 @@ export function Navbar() {
       {menuOpen && (
         <div
           onClick={() => setMenuOpen(false)}
-          className="fixed inset-0 bg-black/50 z-[99]"
+          className="fixed inset-0 bg-black/50 z-99"
           aria-hidden="true"
         />
       )}

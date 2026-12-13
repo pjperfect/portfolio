@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 export function BackNav() {
   return (
     <section className="bg-surface px-6 py-10">
-      <div className="max-w-[1280px] mx-auto text-center">
+      <div className="max-w-7xl mx-auto text-center">
         <Link
           to="/"
           state={{ scrollToId: 'projects' }}

@@ -75,7 +75,7 @@ export function CreativeWork() {
         whileInView="show"
         viewport={viewportOnce}
         variants={staggerContainer}
-        className="max-w-[1280px] mx-auto"
+        className="max-w-7xl mx-auto"
       >
         <SectionHeading
           title="Creative Work"
@@ -91,7 +91,7 @@ export function CreativeWork() {
             <button
               key={tab}
               onClick={() => setActive(tab)}
-              className={`px-[18px] py-2 rounded-full border-[1.5px] border-accent font-body text-[13px] font-medium cursor-pointer whitespace-nowrap transition-all duration-200 ${
+              className={`px-4.5 py-2 rounded-full border-[1.5px] border-accent font-body text-[13px] font-medium cursor-pointer whitespace-nowrap transition-all duration-200 ${
                 active === tab
                   ? 'bg-accent text-white'
                   : 'bg-transparent text-accent'
@@ -148,7 +148,7 @@ export function CreativeWork() {
                 />
               )}
               <span
-                className="absolute top-2.5 left-2.5 px-2.5 py-[3px] rounded-full text-white font-body text-[11px] font-semibold"
+                className="absolute top-2.5 left-2.5 px-2.5 py-0.75 rounded-full text-white font-body text-[11px] font-semibold"
                 style={{ backgroundColor: categoryColors[item.category] }}
               >
                 {item.category}

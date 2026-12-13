@@ -179,7 +179,7 @@ export function Skills() {
         whileInView="show"
         viewport={viewportOnce}
         variants={staggerContainer}
-        className="max-w-[1280px] mx-auto"
+        className="max-w-7xl mx-auto"
       >
         <SectionHeading
           title="Technical Skills"

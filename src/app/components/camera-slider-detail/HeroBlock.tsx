@@ -5,7 +5,7 @@ import { assets } from '@/config/assets';
 export function HeroBlock() {
   return (
     <section className="relative bg-surface px-6 py-20">
-      <div className="max-w-[1280px] mx-auto">
+      <div className="max-w-7xl mx-auto">
         <Link
           to="/"
           state={{ scrollToId: 'projects' }}

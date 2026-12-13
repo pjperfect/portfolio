@@ -75,7 +75,7 @@ function GigCard({ title, client, date, desc, tags, photos, video }: Gig) {
               type="button"
               onClick={() => setOpenPhoto(i)}
               aria-label={`View larger: ${photo.caption}`}
-              className="group relative flex-shrink-0 w-32 h-24 rounded-md overflow-hidden bg-surface p-0 border-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+              className="group relative shrink-0 w-32 h-24 rounded-md overflow-hidden bg-surface p-0 border-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             >
               <picture>
                 <source
@@ -109,7 +109,7 @@ function GigCard({ title, client, date, desc, tags, photos, video }: Gig) {
             onContextMenu={(e) => e.preventDefault()}
             preload="none"
             playsInline
-            className="w-full max-h-[280px] rounded-md"
+            className="w-full max-h-70 rounded-md"
           >
             Your browser doesn't support embedded video.
           </video>
@@ -120,7 +120,7 @@ function GigCard({ title, client, date, desc, tags, photos, video }: Gig) {
           <Tag
             key={tag}
             variant="outline"
-            className="px-2.5 py-[3px] text-[11px]"
+            className="px-2.5 py-0.75 text-[11px]"
           >
             {tag}
           </Tag>
@@ -147,7 +147,7 @@ export function Gigs() {
         whileInView="show"
         viewport={viewportOnce}
         variants={staggerContainer}
-        className="max-w-[1280px] mx-auto"
+        className="max-w-7xl mx-auto"
       >
         <SectionHeading
           title="Freelance Work"

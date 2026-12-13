@@ -11,7 +11,7 @@ export function DetailSection({
 }) {
   return (
     <section className={`${bg === 'bg' ? 'bg-bg' : 'bg-surface'} px-6 py-20 ${className}`}>
-      <div className="max-w-[1280px] mx-auto">{children}</div>
+      <div className="max-w-7xl mx-auto">{children}</div>
     </section>
   );
 }

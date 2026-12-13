@@ -297,7 +297,7 @@ export function MediaSlideshow() {
       <div className="mt-3 flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <span
-            className="shrink-0 rounded-full px-2.5 py-[3px] font-body text-[11px] font-semibold text-white"
+            className="shrink-0 rounded-full px-2.5 py-0.75 font-body text-[11px] font-semibold text-white"
             style={{ backgroundColor: current.color }}
           >
             {current.label}
