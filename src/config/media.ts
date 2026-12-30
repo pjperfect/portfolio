@@ -1,4 +1,5 @@
 import { assets, type ResponsiveImage } from './assets';
+import type { ProfileId } from './profiles/types';
 
 // Every piece of media on the site lives here, so the About slideshow, the Creative Work
 // gallery, the Freelance Work cards and the camera-slider page all draw from one list.
@@ -408,3 +409,19 @@ export const slides: Slide[] = spread([
     creativeItems.filter((item) => item.category === category).map(toCreativeSlide)
   ),
 ]);
+
+// About slideshow content for each professional profile.
+export const profileSlides: Record<ProfileId, Slide[]> = {
+  qa: [],
+  software: [],
+  electrical: slides.filter(
+    (slide) =>
+      slide.id.startsWith('camera-slider-') ||
+      slide.id.startsWith('pos-repair-')
+  ),
+  creative: slides.filter(
+    (slide) =>
+      slide.id.startsWith('creative-') ||
+      slide.id === 'live-streaming-workshop'
+  ),
+};

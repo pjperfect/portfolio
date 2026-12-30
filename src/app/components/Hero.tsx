@@ -128,15 +128,7 @@ export function Hero({ profile }: HeroProps) {
           </div>
 
           <p className="font-body text-text text-base leading-[1.75] mb-9 max-w-175 opacity-85 mx-auto md:mx-0">
-            {profile.description} in Electrical and Electronics Engineering and
-            several years of experience in live event production and graphic
-            design. Builds and deploys web applications using React, Node.js,
-            Express, Python, Flask and PostgreSQL, with REST API design and
-            JWT-based authentication. Delivered a production-grade creative
-            space booking platform with M-Pesa and PayPal payments, Google
-            OAuth, interactive 360-degree space visualisation and secure cloud
-            asset delivery through AWS S3. Experienced in Git-based team
-            collaboration, agile sprints and deployment on Vercel and Render.
+            {profile.description}
           </p>
 
           <div className="flex justify-center md:justify-start gap-3.5 flex-wrap mb-9">

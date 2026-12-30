@@ -8,6 +8,13 @@ export const creativeProfile: Profile = {
   description:
     'Graphics and motion designer with experience in live streaming, live event production and visual communication.',
   cvUrl: null,
+  about: {
+    subtitle: 'Creativity meets technology',
+    paragraphs: [
+      'Since 2023, I have worked in live streaming, sound setup and event production.',
+      'I also produce logos, animated intros, video overlays and flyers for businesses and organisations.',
+    ],
+  },
   cvLabel: 'View Creative & Media CV',
   navigation: [
     { label: 'About', sectionId: 'about' },

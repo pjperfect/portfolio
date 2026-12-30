@@ -1,21 +1,13 @@
 import { motion } from 'motion/react';
-import { contact } from '@/config/contact';
+import type { Profile } from '@/config/profiles/types';
 import { MediaSlideshow } from './MediaSlideshow';
+import { profileSlides } from '@/config/media';
 import { SectionHeading } from './ui/SectionHeading';
 import { fadeUp, staggerContainer, viewportOnce } from './ui/motion';
 
-const intro = [
-  'I am a software engineer with an Electrical & Electronics Engineering degree, and I also work as a graphics and motion designer and live streamer.',
-  'My degree at Eastern Mediterranean University (CGPA 3.14) ended with a motorised camera slider that took 2nd place in the Final Year Project Competition. I then interned at Bar-Er Energy, drawing solar PV electrical layouts in AutoCAD and later trained as a full-stack developer at Moringa School.',
-  'I built vision360, a booking platform for creative spaces with 360° tours and payments, as well as MeterLink, which turns KPLC token SMS messages into electricity usage insights.',
-  'Since 2023 I have run live streams and sound setup for conferences, programmes and outreach events.',
-  'I produce logos, animated intros, video overlays and flyers for businesses and organisations.',
-  `Based in ${contact.location}.`,
-];
-
-const [lead, ...rest] = intro;
-
-export function About() {
+export function About({ profile }: { profile: Profile }) {
+  const [lead, ...rest] = profile.about.paragraphs;
+  const slides = profileSlides[profile.id];
   return (
     <section id="about" className="bg-surface px-6 py-24">
       <motion.div
@@ -23,23 +15,25 @@ export function About() {
         whileInView="show"
         viewport={viewportOnce}
         variants={staggerContainer}
-        className="max-w-[1080px] mx-auto"
+        className="max-w-270 mx-auto"
       >
         <SectionHeading
           title="About Me"
-          subtitle="From circuits to code"
+          subtitle={profile.about.subtitle}
           align="left"
           spacing="mb-12"
         />
 
         <motion.div
           variants={staggerContainer}
-          className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-10 items-start"
+          className={`grid grid-cols-1 gap-x-14 gap-y-10 items-start ${
+            slides.length > 0 ? 'md:grid-cols-2' : ''
+          }`}
         >
           <div className="flex flex-col gap-6">
             <motion.p
               variants={fadeUp}
-              className="font-display font-medium text-white text-2xl leading-[1.5]"
+              className="font-display font-medium text-white text-2xl leading-normal"
             >
               {lead}
             </motion.p>
@@ -56,9 +50,11 @@ export function About() {
           </div>
 
           {/* Stays in view beside the text on wider screens. */}
-          <motion.div variants={fadeUp} className="md:sticky md:top-24">
-            <MediaSlideshow />
-          </motion.div>
+          {slides.length > 0 && (
+            <motion.div variants={fadeUp} className="md:sticky md:top-24">
+              <MediaSlideshow key={profile.id} slides={slides} />
+            </motion.div>
+          )}
         </motion.div>
       </motion.div>
     </section>

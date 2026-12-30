@@ -9,7 +9,7 @@ import {
   type TouchEvent,
 } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { slides, type Slide } from '@/config/media';
+import type { Slide } from '@/config/media';
 
 const INTERVAL_MS = 5000;
 // Slides within this distance of the current one stay mounted, so the next image has
@@ -142,7 +142,7 @@ function SlideMedia({
   );
 }
 
-export function MediaSlideshow() {
+export function MediaSlideshow({ slides }: { slides: Slide[] }) {
   const total = slides.length;
   const rootRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);

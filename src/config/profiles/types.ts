@@ -1,8 +1,4 @@
-export type ProfileId =
-  | 'qa'
-  | 'software'
-  | 'electrical'
-  | 'creative';
+export type ProfileId = 'qa' | 'software' | 'electrical' | 'creative';
 
 export interface NavItem {
   label: string;
@@ -15,6 +11,10 @@ export interface Profile {
   title: string;
   path: string;
   description: string;
+  about: {
+    subtitle: string;
+    paragraphs: string[];
+  };
   cvUrl: string | null;
   cvLabel: string;
   navigation: NavItem[];

@@ -31,7 +31,7 @@ export function ProfilePage({ profile }: ProfilePageProps) {
   return (
     <>
       <Hero profile={profile} />
-      <About />
+      <About profile={profile} />
       <Skills />
       <Projects />
       <Experience />
