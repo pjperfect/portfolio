@@ -15,14 +15,14 @@ type Props = {
 export function SectionHeading({
   title,
   subtitle,
-  align = 'center',
+  align = 'left',
   spacing = 'mb-14',
 }: Props) {
   return (
     <div className={`${align === 'center' ? 'text-center' : 'text-left'} ${spacing}`}>
       <motion.h2
         variants={fadeUp}
-        className="font-display font-extrabold text-white text-4xl leading-tight mb-2"
+        className="font-display font-extrabold text-white text-3xl md:text-4xl leading-tight mb-2"
       >
         {title}
       </motion.h2>

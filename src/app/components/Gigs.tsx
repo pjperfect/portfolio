@@ -57,7 +57,7 @@ function GigCard({ title, client, date, desc, tags, photos, video }: Gig) {
   const [openPhoto, setOpenPhoto] = useState<number | null>(null);
 
   return (
-    <div className="bg-bg rounded-lg px-6 pt-6 pb-5 border-t-[3px] border-accent transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_8px_28px_rgba(13,115,119,0.2)]">
+    <div className="bg-surface rounded-lg px-6 pt-6 pb-5 border-t-[3px] border-accent transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_8px_28px_rgba(13,115,119,0.2)]">
       <h3 className="font-display font-bold text-white text-lg mb-1 leading-[1.3]">
         {title}
       </h3>
@@ -141,13 +141,13 @@ function GigCard({ title, client, date, desc, tags, photos, video }: Gig) {
 
 export function Gigs() {
   return (
-    <section id="freelance" className="bg-surface px-6 py-24">
+    <section id="freelance" className="bg-bg py-16 md:py-20">
       <motion.div
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
         variants={staggerContainer}
-        className="max-w-7xl mx-auto"
+        className="max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 w-full"
       >
         <SectionHeading
           title="Freelance Work"

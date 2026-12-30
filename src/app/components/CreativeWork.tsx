@@ -69,13 +69,13 @@ export function CreativeWork() {
   }, [lightboxItem]);
 
   return (
-    <section id="creative-work" className="bg-surface px-6 py-24">
+    <section id="creative-work" className="bg-bg py-16 md:py-20">
       <motion.div
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
         variants={staggerContainer}
-        className="max-w-7xl mx-auto"
+        className="max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 w-full"
       >
         <SectionHeading
           title="Creative Work"

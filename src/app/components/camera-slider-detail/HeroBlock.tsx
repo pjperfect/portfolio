@@ -7,7 +7,7 @@ export function HeroBlock() {
     <section className="relative bg-surface px-6 py-20">
       <div className="max-w-7xl mx-auto">
         <Link
-          to="/"
+          to="/electrical-engineering"
           state={{ scrollToId: 'projects' }}
           className="inline-flex items-center gap-2 text-accent font-body text-sm mb-6 no-underline transition-colors duration-200 hover:text-accent-light"
         >

@@ -18,7 +18,6 @@ export const qaProfile: Profile = {
   cvLabel: 'View QA Engineering CV',
   navigation: [
     { label: 'About', sectionId: 'about' },
-    { label: 'Skills', sectionId: 'skills' },
     { label: 'Testing Projects', sectionId: 'projects' },
     { label: 'Experience', sectionId: 'experience' },
     { label: 'Contact', sectionId: 'contact' },

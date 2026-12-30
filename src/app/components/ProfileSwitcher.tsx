@@ -40,7 +40,7 @@ export function ProfileSwitcher({ activeProfile }: ProfileSwitcherProps) {
         to={profile.path}
         onClick={() => setIsOpen(false)}
         aria-current={isActive ? 'page' : undefined}
-        className={`flex min-h-14 items-center gap-3 px-4 py-3
+        className={`flex min-h-12 items-center gap-3 px-4 py-2.5
           rounded-lg border font-body text-sm
           no-underline transition-colors duration-200
           ${
@@ -67,9 +67,9 @@ export function ProfileSwitcher({ activeProfile }: ProfileSwitcherProps) {
   return (
     <nav
       aria-label="Professional profiles"
-      className="w-full max-w-[320px] mx-auto mt-8"
+      className="w-full max-w-[320px] mx-auto mt-6"
     >
-      <div className="mb-5">
+      <div className="mb-4">
         <div className="flex items-center justify-center gap-3 mb-3">
           <span className="h-px flex-1 bg-linear-to-r from-transparent to-accent/60" />
 
@@ -84,10 +84,10 @@ export function ProfileSwitcher({ activeProfile }: ProfileSwitcherProps) {
       </div>
 
       {/* Desktop profile selector */}
-      <div className="hidden md:flex flex-col gap-2">{profileLinks}</div>
+      <div className="hidden lg:flex flex-col gap-2">{profileLinks}</div>
 
       {/* Mobile profile selector */}
-      <div className="relative md:hidden">
+      <div className="relative lg:hidden">
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}

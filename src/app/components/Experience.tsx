@@ -226,13 +226,13 @@ function ColumnHeading({
 
 export function Experience() {
   return (
-    <section id="experience" className="bg-surface px-6 py-24">
+    <section id="experience" className="bg-surface py-16 md:py-20">
       <motion.div
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
         variants={staggerContainer}
-        className="max-w-7xl mx-auto"
+        className="max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 w-full"
       >
         <SectionHeading
           title="Work Experience & Education"

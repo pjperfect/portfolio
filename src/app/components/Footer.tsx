@@ -22,8 +22,8 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="bg-surface border-t border-white/20 px-6 py-8">
-      <div className="max-w-7xl mx-auto">
+    <footer className="bg-surface border-t border-white/20 py-8">
+      <div className="max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6">
         <div className="flex items-center justify-between flex-wrap gap-4 mb-4">
           <button
             onClick={scrollToTop}

@@ -40,7 +40,7 @@ const inputBase =
   'w-full px-3.5 py-[11px] bg-surface border-[1.5px] border-accent/20 rounded-lg text-text font-body text-sm outline-none transition-all duration-200 box-border focus:border-accent focus:shadow-[0_0_0_3px_rgba(13,115,119,0.12)]';
 const labelStyle = 'block font-body text-xs text-text-dim mb-1.5 tracking-wide';
 
-export function Contact() {
+export function Contact({ surface = false }: { surface?: boolean }) {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [honeypot, setHoneypot] = useState('');
   const [sent, setSent] = useState(false);
@@ -106,13 +106,13 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-bg px-6 py-24">
+    <section id="contact" className={`${surface ? 'bg-surface' : 'bg-bg'} py-16 md:py-20`}>
       <motion.div
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
         variants={staggerContainer}
-        className="max-w-230 mx-auto"
+        className="max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 w-full"
       >
         <SectionHeading
           title="Contact"
@@ -173,7 +173,7 @@ export function Contact() {
         <motion.form
           variants={fadeUp}
           onSubmit={handleSubmit}
-          className="flex flex-col gap-4.5"
+          className="flex flex-col gap-4.5 max-w-230 w-full mx-auto"
         >
           <input
             type="text"

@@ -5,6 +5,8 @@ import { scrollToId } from './ui/scroll';
 import { assets } from '@/config/assets';
 import { contact, emailHref } from '@/config/contact';
 import { ProfileSwitcher } from './ProfileSwitcher';
+import { MediaSlideshow } from './MediaSlideshow';
+import { slides } from '@/config/media';
 import type { Profile } from '@/config/profiles/types';
 import { GitHubIcon } from './icons/GitHubIcon';
 import { LinkedInIcon } from './icons/LinkedInIcon';
@@ -96,15 +98,16 @@ export function Hero({ profile }: HeroProps) {
     };
   }, []);
 
-  const scrollToProjects = () => scrollToId('projects');
+  const scrollToProjects = () =>
+    scrollToId(profile.id === 'creative' ? 'creative-work' : 'projects');
 
   return (
     <section
       id="hero"
-      className="relative min-h-screen bg-bg flex items-center overflow-hidden"
+      className="relative min-h-[min(100svh,60rem)] bg-bg flex items-center overflow-hidden"
     >
       <div
-        className="hidden md:block absolute right-[12%] top-1/2 -translate-y-1/2 w-100 h-100 rounded-full pointer-events-none"
+        className="hidden lg:block absolute right-[12%] top-1/2 -translate-y-1/2 w-100 h-100 rounded-full pointer-events-none"
         style={{
           background:
             'radial-gradient(circle, rgba(13,115,119,0.12) 0%, transparent 70%)',
@@ -116,22 +119,22 @@ export function Hero({ profile }: HeroProps) {
         className="absolute inset-0 w-full h-full opacity-70"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-14 w-full flex flex-col md:flex-row items-center gap-9 md:gap-16">
-        <div className="flex-1 order-2 md:order-1 text-center md:text-left">
-          <h1 className="font-display font-extrabold text-white leading-[1.08] mb-5 text-[42px] md:text-[72px]">
+      <div className="relative z-10 max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 pt-24 pb-12 lg:pb-20 w-full flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12">
+        <div className="flex-1 min-w-0 w-full order-2 lg:order-1 text-center lg:text-left">
+          <h1 className="font-display font-extrabold text-white leading-[1.08] mb-3 text-[42px] lg:text-[clamp(3.25rem,4.5vw,4.5rem)]">
             Philip <span className="text-accent">Olembo</span>
           </h1>
 
-          <div className="flex items-center justify-center md:justify-start gap-2 text-text-dim font-body text-sm mb-6">
+          <div className="flex items-center justify-center lg:justify-start gap-2 text-text-dim font-body text-sm mb-4">
             <MapPin size={15} />
             <span>{contact.location}</span>
           </div>
 
-          <p className="font-body text-text text-base leading-[1.75] mb-9 max-w-175 opacity-85 mx-auto md:mx-0">
+          <p className="font-body text-text text-base leading-[1.75] mb-5 max-w-175 opacity-85 mx-auto lg:mx-0">
             {profile.description}
           </p>
 
-          <div className="flex justify-center md:justify-start gap-3.5 flex-wrap mb-9">
+          <div className="flex justify-center lg:justify-start gap-3.5 flex-wrap mb-5">
             <button
               onClick={scrollToProjects}
               className="flex items-center gap-2 px-7 py-3.5 bg-accent text-white border-none rounded-lg font-body text-[15px] font-semibold cursor-pointer transition-all duration-200 shadow-[0_4px_20px_rgba(13,115,119,0.35)] hover:bg-accent-dark hover:shadow-[0_6px_28px_rgba(13,115,119,0.5)]"
@@ -149,7 +152,7 @@ export function Hero({ profile }: HeroProps) {
             </a>
           </div>
 
-          <div className="flex justify-center md:justify-start gap-2.5 flex-wrap">
+          <div className="flex justify-center lg:justify-start gap-2.5 flex-wrap">
             {socialLinks.map(({ icon, href, label }) => (
               <a
                 key={label}
@@ -163,12 +166,16 @@ export function Hero({ profile }: HeroProps) {
               </a>
             ))}
           </div>
+
+          <div className="mt-5 w-full max-w-md mx-auto lg:mx-0">
+            <MediaSlideshow slides={slides} />
+          </div>
         </div>
 
-        <div className="shrink-0 order-1 md:order-2 flex flex-col items-center w-full max-w-[320px]">
-          <div className="relative w-50 h-50 md:w-70 md:h-70">
-            <div className="absolute -inset-1 md:-inset-1.5 rounded-full animate-spin-ring opacity-60 [background:conic-gradient(from_0deg,#0D7377,transparent_60%,#0D7377)]" />
-            <div className="relative w-50 h-50 md:w-70 md:h-70 rounded-full border-[3px] border-accent/60 p-1 bg-bg">
+        <div className="shrink-0 order-1 lg:order-2 flex flex-col items-center w-full max-w-[320px]">
+          <div className="relative w-50 h-50 lg:w-60 lg:h-60">
+            <div className="absolute -inset-1 lg:-inset-1.5 rounded-full animate-spin-ring opacity-60 [background:conic-gradient(from_0deg,#0D7377,transparent_60%,#0D7377)]" />
+            <div className="relative w-50 h-50 lg:w-60 lg:h-60 rounded-full border-[3px] border-accent/60 p-1 bg-bg">
               <img
                 src={assets.profilePhoto}
                 alt="Philip Olembo"
@@ -183,7 +190,7 @@ export function Hero({ profile }: HeroProps) {
       <button
         onClick={() => scrollToId('about')}
         aria-label="Scroll to About section"
-        className="hidden md:flex absolute z-20 bottom-8 left-1/2 -translate-x-1/2 bg-transparent border-[1.5px] border-accent/30 rounded-full text-accent cursor-pointer px-4.5 py-2 items-center gap-1.5 font-body text-[11px] tracking-[1.5px] uppercase transition-all duration-200 animate-fade-float hover:bg-accent/10 hover:border-accent"
+        className="hidden lg:flex absolute z-20 bottom-8 left-1/2 -translate-x-1/2 bg-transparent border-[1.5px] border-accent/30 rounded-full text-accent cursor-pointer px-4.5 py-2 items-center gap-1.5 font-body text-[11px] tracking-[1.5px] uppercase transition-all duration-200 animate-fade-float hover:bg-accent/10 hover:border-accent"
       >
         Scroll
       </button>

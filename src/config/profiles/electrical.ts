@@ -18,7 +18,6 @@ export const electricalProfile: Profile = {
   cvLabel: 'View E&E Engineering CV',
   navigation: [
     { label: 'About', sectionId: 'about' },
-    { label: 'Skills', sectionId: 'skills' },
     { label: 'Engineering Projects', sectionId: 'projects' },
     { label: 'Experience', sectionId: 'experience' },
     { label: 'Contact', sectionId: 'contact' },

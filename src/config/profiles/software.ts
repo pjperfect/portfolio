@@ -18,7 +18,6 @@ export const softwareProfile: Profile = {
   cvLabel: 'View Software Engineering CV',
   navigation: [
     { label: 'About', sectionId: 'about' },
-    { label: 'Tech Stack', sectionId: 'skills' },
     { label: 'Projects', sectionId: 'projects' },
     { label: 'Experience', sectionId: 'experience' },
     { label: 'Contact', sectionId: 'contact' },

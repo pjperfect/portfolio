@@ -6,7 +6,7 @@ export function BackNav() {
     <section className="bg-surface px-6 py-10">
       <div className="max-w-7xl mx-auto text-center">
         <Link
-          to="/"
+          to="/electrical-engineering"
           state={{ scrollToId: 'projects' }}
           className="inline-flex items-center gap-2 text-accent font-body text-[15px] no-underline transition-colors duration-200 hover:text-accent-light"
         >

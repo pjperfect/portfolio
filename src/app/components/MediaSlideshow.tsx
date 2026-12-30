@@ -228,7 +228,7 @@ export function MediaSlideshow({ slides }: { slides: Slide[] }) {
       <div
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
-        className="relative aspect-[4/3] touch-pan-y overflow-hidden rounded-xl border border-accent/25 bg-bg shadow-[0_8px_40px_rgba(13,115,119,0.18)]"
+        className="relative aspect-[4/3] lg:aspect-video lg:max-h-[25svh] touch-pan-y overflow-hidden rounded-xl border border-accent/25 bg-bg shadow-[0_8px_40px_rgba(13,115,119,0.18)]"
       >
         {slides.map((slide, i) => {
           const offset = offsetFrom(i, index, total);

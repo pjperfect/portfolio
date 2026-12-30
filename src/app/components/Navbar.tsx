@@ -83,7 +83,7 @@ export function Navbar() {
           style={{ width: `${progress}%` }}
         />
 
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+        <div className="max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 flex items-center justify-between h-16">
           <button
             onClick={() =>
               isDetailPage ? navigate(profile.path) : scrollToTop()
@@ -110,7 +110,7 @@ export function Navbar() {
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-4 py-2 border-[1.5px] border-accent rounded-lg text-accent font-body text-sm no-underline transition-all duration-200 hover:bg-accent hover:text-white"
             >
-              <Download size={14} />
+              <Download size={14} className="shrink-0" />
               {profile.cvLabel}
             </a>
           </div>
@@ -140,7 +140,7 @@ export function Navbar() {
       </nav>
 
       <div
-        className={`fixed top-0 right-0 bottom-0 w-3/5 overflow-y-auto overscroll-contain bg-surface z-100 flex flex-col gap-2 px-8 pt-20 pb-8 transition-transform duration-300 ease-out ${
+        className={`fixed top-0 right-0 bottom-0 w-[min(22rem,88vw)] overflow-y-auto overscroll-contain bg-surface z-100 flex flex-col gap-2 px-5 pt-20 pb-8 transition-transform duration-300 ease-out ${
           menuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -165,9 +165,9 @@ export function Navbar() {
           aria-disabled={!profile.cvUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-auto flex items-center justify-center gap-1.5 px-4 py-3 border-[1.5px] border-accent rounded-lg text-accent font-body text-sm no-underline"
+          className="mt-auto flex items-center justify-center text-center leading-tight gap-1.5 px-4 py-3 border-[1.5px] border-accent rounded-lg text-accent font-body text-sm no-underline"
         >
-          <Download size={14} />
+          <Download size={14} className="shrink-0" />
           {profile.cvLabel}
         </a>
       </div>

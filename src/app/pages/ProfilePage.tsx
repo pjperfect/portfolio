@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Hero } from '../components/Hero';
 import { About } from '../components/About';
-import { Skills } from '../components/Skills';
 import { Projects } from '../components/Projects';
 import { Experience } from '../components/Experience';
 import { Gigs } from '../components/Gigs';
@@ -32,18 +31,14 @@ export function ProfilePage({ profile }: ProfilePageProps) {
     <>
       <Hero profile={profile} />
       <About profile={profile} />
-      <Skills />
-      <Projects />
-      <Experience />
-
-      {profile.id === 'creative' && (
-        <>
-          <Gigs />
-          <CreativeWork />
-        </>
+      {profile.id !== 'creative' && (
+        <Projects profile={profile} />
       )}
+      {profile.id === 'creative' && <Gigs />}
+      <Experience />
+      {profile.id === 'creative' && <CreativeWork />}
 
-      <Contact />
+      <Contact surface={profile.id === 'creative'} />
     </>
   );
 }

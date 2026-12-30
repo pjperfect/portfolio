@@ -1,12 +1,13 @@
-import { motion } from 'motion/react';
 import { ExternalLink, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Tag } from './ui/Tag';
 import { SectionHeading } from './ui/SectionHeading';
-import { fadeUp, staggerContainer, viewportOnce } from './ui/motion';
 import { GitHubIcon } from './icons/GitHubIcon';
 
+import type { Profile, ProfileId } from '@/config/profiles/types';
+
 type Project = {
+  profile: ProfileId;
   title: string;
   subtitle: string;
   description: string;
@@ -24,6 +25,29 @@ type Project = {
 
 const projects: Project[] = [
   {
+    profile: 'qa',
+    title: 'Tana QA Bootcamp Capstone',
+    subtitle: 'Product Discovery — Software Quality Assurance',
+    description:
+      'Planned and executed UI and API tests for product search, filtering and sorting. Six automated scenarios and a smoke test passed across five repetitions, totalling 35 successful executions. Manual testing identified a pagination defect, which was documented alongside outstanding risks and testing limitations.',
+    stack: [
+      'Playwright',
+      'TypeScript',
+      'API Testing',
+      'Manual Testing',
+      'GitHub Actions',
+      'Test Planning',
+      'Defect Reporting',
+    ],
+    github: 'https://github.com/pjperfect/qa-bootcamp-capstone-philip',
+    live: null,
+    award: null,
+    detailPage: null,
+    featured: true,
+    span: 'md:col-span-2 lg:col-span-3 xl:col-span-12',
+  },
+  {
+    profile: 'software',
     title: 'vision360',
     subtitle: 'Creative Space Booking Platform',
     description:
@@ -54,9 +78,10 @@ const projects: Project[] = [
     award: null,
     detailPage: null,
     featured: true,
-    span: 'md:col-span-2 lg:col-span-2 xl:col-span-7',
+    span: 'md:col-span-2 lg:col-span-3 xl:col-span-12',
   },
   {
+    profile: 'electrical',
     title: 'Motorised Camera Slider',
     subtitle: 'Undergraduate Final Year Project',
     description:
@@ -75,9 +100,10 @@ const projects: Project[] = [
     live: null,
     award: '2nd Place Final Project EMU 2022',
     detailPage: '/projects/camera-slider',
-    span: 'xl:col-span-5',
+    span: 'md:col-span-2 lg:col-span-3 xl:col-span-12',
   },
   {
+    profile: 'software',
     title: 'MeterLink — Web',
     subtitle: 'Prepaid Electricity Tracker',
     description:
@@ -90,6 +116,7 @@ const projects: Project[] = [
     span: 'xl:col-span-4',
   },
   {
+    profile: 'software',
     title: 'MeterLink — CLI',
     subtitle: 'Prepaid Electricity Tracker (Python)',
     description:
@@ -102,6 +129,7 @@ const projects: Project[] = [
     span: 'xl:col-span-4',
   },
   {
+    profile: 'software',
     title: 'TaskFlow API',
     subtitle: 'Technical Interview Exercise — Africa Tech Space',
     description:
@@ -197,7 +225,7 @@ function ProjectCard({ project }: { project: Project }) {
 
   return (
     <div
-      className={`relative flex flex-1 flex-col bg-bg overflow-hidden transition-all duration-200 hover:-translate-y-1 ${
+      className={`relative flex flex-1 flex-col bg-surface overflow-hidden transition-all duration-200 hover:-translate-y-1 ${
         featured
           ? 'rounded-xl px-6 md:px-8 pt-10 pb-9 hover:shadow-[0_12px_48px_rgba(13,115,119,0.25)]'
           : 'rounded-[10px] px-7 pt-7 pb-6 hover:shadow-[0_8px_32px_rgba(13,115,119,0.2)]'
@@ -282,30 +310,27 @@ function ProjectCard({ project }: { project: Project }) {
   );
 }
 
-export function Projects() {
+export function Projects({ profile }: { profile: Profile }) {
+  const filteredProjects = projects.filter(
+    (project) => project.profile === profile.id
+  );
   return (
-    <section id="projects" className="bg-surface px-6 py-24">
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={viewportOnce}
-        variants={staggerContainer}
-        className="max-w-7xl mx-auto"
+    <section id="projects" className="bg-bg py-16 md:py-20">
+      <div
+        className="max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 w-full"
       >
         <SectionHeading
-          title="Projects"
-          subtitle="A selection of software, hardware and creative-tech work"
+          title={profile.navigation.find((item) => item.sectionId === 'projects')?.label ?? 'Projects'}
+          subtitle="Selected projects and practical work"
           align="left"
         />
 
-        <motion.div
-          variants={staggerContainer}
+        <div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-12 gap-5"
         >
-          {projects.map((project) => (
-            <motion.div
+          {filteredProjects.map((project) => (
+            <div
               key={project.title}
-              variants={fadeUp}
               className={project.span}
             >
               {project.detailPage ? (
@@ -320,10 +345,10 @@ export function Projects() {
                   <ProjectCard project={project} />
                 </div>
               )}
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 }

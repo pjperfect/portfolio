@@ -18,9 +18,8 @@ export const creativeProfile: Profile = {
   cvLabel: 'View Creative & Media CV',
   navigation: [
     { label: 'About', sectionId: 'about' },
-    { label: 'Skills', sectionId: 'skills' },
-    { label: 'Experience', sectionId: 'experience' },
     { label: 'Freelance', sectionId: 'freelance' },
+    { label: 'Experience', sectionId: 'experience' },
     { label: 'Portfolio', sectionId: 'creative-work' },
     { label: 'Contact', sectionId: 'contact' },
   ],

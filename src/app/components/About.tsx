@@ -1,21 +1,18 @@
 import { motion } from 'motion/react';
 import type { Profile } from '@/config/profiles/types';
-import { MediaSlideshow } from './MediaSlideshow';
-import { profileSlides } from '@/config/media';
 import { SectionHeading } from './ui/SectionHeading';
 import { fadeUp, staggerContainer, viewportOnce } from './ui/motion';
 
 export function About({ profile }: { profile: Profile }) {
   const [lead, ...rest] = profile.about.paragraphs;
-  const slides = profileSlides[profile.id];
   return (
-    <section id="about" className="bg-surface px-6 py-24">
+    <section id="about" className="bg-surface py-16 md:py-20">
       <motion.div
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
         variants={staggerContainer}
-        className="max-w-270 mx-auto"
+        className="max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 w-full"
       >
         <SectionHeading
           title="About Me"
@@ -26,9 +23,7 @@ export function About({ profile }: { profile: Profile }) {
 
         <motion.div
           variants={staggerContainer}
-          className={`grid grid-cols-1 gap-x-14 gap-y-10 items-start ${
-            slides.length > 0 ? 'md:grid-cols-2' : ''
-          }`}
+          className="grid grid-cols-1 gap-y-10 items-start"
         >
           <div className="flex flex-col gap-6">
             <motion.p
@@ -49,12 +44,6 @@ export function About({ profile }: { profile: Profile }) {
             </motion.div>
           </div>
 
-          {/* Stays in view beside the text on wider screens. */}
-          {slides.length > 0 && (
-            <motion.div variants={fadeUp} className="md:sticky md:top-24">
-              <MediaSlideshow key={profile.id} slides={slides} />
-            </motion.div>
-          )}
         </motion.div>
       </motion.div>
     </section>
