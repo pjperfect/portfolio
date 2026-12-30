@@ -9,6 +9,7 @@ import { useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CookieConsent } from './components/CookieConsent';
+import { PortfolioShowcase } from './components/PortfolioShowcase';
 import { CameraSliderDetail } from './components/camera-slider-detail/CameraSliderDetail';
 import { ProfilePage } from './pages/ProfilePage';
 import { defaultProfile, profileList } from '@/config/profiles';
@@ -77,6 +78,7 @@ export default function App() {
         </Routes>
 
         <Footer />
+        <PortfolioShowcase />
         <CookieConsent />
       </div>
     </Router>

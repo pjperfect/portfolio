@@ -142,7 +142,13 @@ function SlideMedia({
   );
 }
 
-export function MediaSlideshow({ slides }: { slides: Slide[] }) {
+export function MediaSlideshow({
+  slides,
+  enabled = true,
+}: {
+  slides: Slide[];
+  enabled?: boolean;
+}) {
   const total = slides.length;
   const rootRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
@@ -151,6 +157,13 @@ export function MediaSlideshow({ slides }: { slides: Slide[] }) {
   const [userPaused, setUserPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [playingId, setPlayingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!enabled) {
+      setPlayingId(null);
+      setHovered(false);
+    }
+  }, [enabled]);
 
   const reducedMotion = usePrefersReducedMotion();
   const inView = useInView(rootRef);
@@ -161,6 +174,7 @@ export function MediaSlideshow({ slides }: { slides: Slide[] }) {
   // sliding, and the pause button stays available.
   const autoplay = total > 1;
   const paused =
+    !enabled ||
     !autoplay ||
     userPaused ||
     hovered ||
@@ -228,7 +242,7 @@ export function MediaSlideshow({ slides }: { slides: Slide[] }) {
       <div
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
-        className="relative aspect-[4/3] lg:aspect-video lg:max-h-[25svh] touch-pan-y overflow-hidden rounded-xl border border-accent/25 bg-bg shadow-[0_8px_40px_rgba(13,115,119,0.18)]"
+        className="relative isolate w-full aspect-[4/3] sm:aspect-video touch-pan-y overflow-hidden rounded-xl border border-accent/25 bg-bg shadow-[0_8px_40px_rgba(13,115,119,0.18)]"
       >
         {slides.map((slide, i) => {
           const offset = offsetFrom(i, index, total);
@@ -241,15 +255,18 @@ export function MediaSlideshow({ slides }: { slides: Slide[] }) {
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${total}`}
               aria-hidden={!active}
-              className={`absolute inset-0 ${
+              className={`absolute inset-0 bg-bg ${
                 reducedMotion ? '' : 'transition-transform duration-500 ease-out'
               }`}
-              style={{ transform: `translateX(${offset * 100}%)` }}
+              style={{
+                transform: `translateX(${offset * 100}%)`,
+                zIndex: active ? 2 : 1,
+              }}
             >
               <SlideMedia
                 slide={slide}
                 active={active}
-                playing={playingId === slide.id}
+                playing={enabled && playingId === slide.id}
                 onPlay={() => setPlayingId(slide.id)}
               />
             </div>

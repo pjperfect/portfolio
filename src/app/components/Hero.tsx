@@ -5,8 +5,6 @@ import { scrollToId } from './ui/scroll';
 import { assets } from '@/config/assets';
 import { contact, emailHref } from '@/config/contact';
 import { ProfileSwitcher } from './ProfileSwitcher';
-import { MediaSlideshow } from './MediaSlideshow';
-import { slides } from '@/config/media';
 import type { Profile } from '@/config/profiles/types';
 import { GitHubIcon } from './icons/GitHubIcon';
 import { LinkedInIcon } from './icons/LinkedInIcon';
@@ -119,7 +117,7 @@ export function Hero({ profile }: HeroProps) {
         className="absolute inset-0 w-full h-full opacity-70"
       />
 
-      <div className="relative z-10 max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 pt-24 pb-12 lg:pb-20 w-full flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12">
+      <div className="relative z-10 max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 pt-24 pb-12 lg:pb-20 w-full flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
         <div className="flex-1 min-w-0 w-full order-2 lg:order-1 text-center lg:text-left">
           <h1 className="font-display font-extrabold text-white leading-[1.08] mb-3 text-[42px] lg:text-[clamp(3.25rem,4.5vw,4.5rem)]">
             Philip <span className="text-accent">Olembo</span>
@@ -167,9 +165,6 @@ export function Hero({ profile }: HeroProps) {
             ))}
           </div>
 
-          <div className="mt-5 w-full max-w-md mx-auto lg:mx-0">
-            <MediaSlideshow slides={slides} />
-          </div>
         </div>
 
         <div className="shrink-0 order-1 lg:order-2 flex flex-col items-center w-full max-w-[320px]">
