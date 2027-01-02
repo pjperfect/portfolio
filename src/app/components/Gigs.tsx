@@ -1,12 +1,10 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
 import { ZoomIn } from 'lucide-react';
 import { Tag } from './ui/Tag';
 import { PhotoLightbox } from './ui/PhotoLightbox';
 import { SectionHeading } from './ui/SectionHeading';
 import type { ResponsiveImage } from '@/config/assets';
 import { hamdigrillPhotos, liveStreamingWorkshopVideo } from '@/config/media';
-import { fadeUp, staggerContainer, viewportOnce } from './ui/motion';
 
 type GigPhoto = {
   src: ResponsiveImage;
@@ -61,7 +59,7 @@ function GigCard({ title, client, date, desc, tags, photos, video }: Gig) {
       <h3 className="font-display font-bold text-white text-lg mb-1 leading-[1.3]">
         {title}
       </h3>
-      <p className="font-body text-accent text-xs mb-3 font-medium">
+      <p className="font-body text-accent-foreground text-xs mb-3 font-medium">
         {client} · {date}
       </p>
       <p className="font-body text-text text-sm leading-[1.7] mb-4 opacity-85 whitespace-pre-line">
@@ -142,30 +140,25 @@ function GigCard({ title, client, date, desc, tags, photos, video }: Gig) {
 export function Gigs() {
   return (
     <section id="freelance" className="bg-bg py-16 md:py-20">
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={viewportOnce}
-        variants={staggerContainer}
+      <div
         className="max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 w-full"
       >
         <SectionHeading
           title="Freelance Work"
-          subtitle="Small jobs outside the day-to-day"
+          subtitle="Selected freelance engagements"
           spacing="mb-16"
         />
 
-        <motion.div
-          variants={staggerContainer}
+        <div
           className="grid grid-cols-1 md:grid-cols-2 gap-6"
         >
           {gigs.map((g) => (
-            <motion.div key={g.title + g.client} variants={fadeUp}>
+            <div key={g.title + g.client} data-reveal="">
               <GigCard {...g} />
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 }

@@ -81,13 +81,73 @@ function animateTo(getTargetY: () => number) {
   frame = requestAnimationFrame(step);
 }
 
-export function scrollToId(id: string) {
+const getScrollMarker = () =>
+  Math.min(window.innerHeight * 0.25, 180);
+
+export function getSectionProgress(id: string): number | undefined {
+  const section = document.getElementById(id);
+
+  if (!section || window.scrollY <= 1) return undefined;
+
+  const rect = section.getBoundingClientRect();
+
+  if (rect.height <= 0) return undefined;
+
+  return Math.max(
+    0,
+    Math.min(1, (getScrollMarker() - rect.top) / rect.height)
+  );
+}
+
+export function scrollToId(
+  id: string,
+  instant = false,
+  sectionProgress?: number
+) {
   const el = document.getElementById(id);
   if (!el) return;
-  animateTo(() => {
+
+  const getTargetY = () => {
+    if (sectionProgress !== undefined) {
+      const rect = el.getBoundingClientRect();
+
+      return (
+        rect.top +
+        window.scrollY +
+        rect.height * sectionProgress -
+        getScrollMarker()
+      );
+    }
+
     const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
     return el.getBoundingClientRect().top + window.scrollY - margin;
-  });
+  };
+
+  if (instant) {
+    stopActive?.();
+    window.scrollTo({
+      top: clampY(getTargetY()),
+      behavior: 'instant',
+    });
+    return;
+  }
+
+  animateTo(getTargetY);
+}
+
+export function getVisibleSection(sectionIds: string[]) {
+  const marker = getScrollMarker();
+  let current = 'hero';
+
+  for (const id of sectionIds) {
+    const section = document.getElementById(id);
+
+    if (section && section.getBoundingClientRect().top <= marker) {
+      current = id;
+    }
+  }
+
+  return current;
 }
 
 export function scrollToTop() {

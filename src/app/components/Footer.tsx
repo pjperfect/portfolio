@@ -27,7 +27,7 @@ export function Footer() {
         <div className="flex items-center justify-between flex-wrap gap-4 mb-4">
           <button
             onClick={scrollToTop}
-            className="font-display font-extrabold text-[22px] text-accent tracking-wide bg-transparent border-none cursor-pointer"
+            className="font-display font-extrabold text-[22px] text-accent-foreground tracking-wide bg-transparent border-none cursor-pointer"
           >
             PJOle
           </button>
@@ -39,7 +39,7 @@ export function Footer() {
                 title={label}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8.5 h-8.5 rounded-full border-[1.5px] border-accent/40 flex items-center justify-center text-text no-underline transition-all duration-200 hover:border-accent hover:text-accent hover:bg-accent/10"
+                className="w-8.5 h-8.5 rounded-full border-[1.5px] border-accent/40 flex items-center justify-center text-text no-underline transition-all duration-200 hover:border-accent hover:text-accent-foreground hover:bg-accent/10"
               >
                 {icon}
               </a>

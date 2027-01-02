@@ -29,7 +29,7 @@ export function SectionHeading({
       {subtitle && (
         <motion.p
           variants={fadeUp}
-          className="font-body text-accent text-[15px] font-medium"
+          className="font-body text-accent-foreground text-[15px] font-medium"
         >
           {subtitle}
         </motion.p>

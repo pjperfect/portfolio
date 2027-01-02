@@ -1,7 +1,7 @@
-import { motion } from 'motion/react';
+import { useId, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { Tag } from './ui/Tag';
 import { SectionHeading } from './ui/SectionHeading';
-import { fadeUp, staggerContainer, viewportOnce } from './ui/motion';
 
 const experience = [
   {
@@ -162,48 +162,74 @@ function TimelineCard({
   tags: string[];
   modules?: { title: string; desc: string }[];
 }) {
+  const [expanded, setExpanded] = useState(false);
+  const panelId = useId();
+
   return (
-    <motion.div variants={fadeUp} className="flex gap-4 mb-8 relative">
+    <div data-reveal="" className="flex gap-3 mb-4 relative">
       <div className="flex flex-col items-center shrink-0">
         <div className="w-3 h-3 rounded-full bg-accent border-2 border-surface shrink-0 mt-1.5 z-10" />
         <div className="flex-1 w-0.5 bg-accent/25 mt-1" />
       </div>
-      <div className="flex-1 bg-bg rounded-lg px-5 pt-5 pb-4 border-t-[3px] border-accent mb-1 transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_8px_28px_rgba(13,115,119,0.2)]">
-        <h3 className="font-display font-bold text-white text-[15px] mb-1 leading-[1.3]">
-          {role}
-        </h3>
-        <p className="font-body text-accent text-xs mb-2 font-medium">
-          {org} · {date}
-        </p>
-        <p className="font-body text-text text-[13px] leading-[1.7] mb-3 opacity-85 whitespace-pre-line">
-          {desc.trim()}
-        </p>
-        {modules && (
-          <ul className="mb-3 space-y-1.5 list-disc list-inside">
-            {modules.map((m) => (
-              <li
-                key={m.title}
-                className="font-body text-text text-[13px] leading-[1.6] opacity-85"
-              >
-                <span className="font-semibold text-white/90">{m.title}:</span>{' '}
-                {m.desc}
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="flex flex-wrap gap-1.5">
-          {tags.map((tag) => (
-            <Tag
-              key={tag}
-              variant="outline"
-              className="px-2.5 py-0.75 text-[11px]"
-            >
-              {tag}
-            </Tag>
-          ))}
+      <div className="flex-1 min-w-0 bg-bg rounded-lg border-t-[3px] border-accent">
+        <h4>
+          <button
+            type="button"
+            className="flex w-full items-center gap-3 p-4 text-left cursor-pointer rounded-lg hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent-foreground"
+            aria-expanded={expanded}
+            aria-controls={panelId}
+            onClick={() => setExpanded((open) => !open)}
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block font-display font-bold text-white text-[15px] leading-snug">
+                {role}
+              </span>
+              <span className="block mt-1 font-body text-accent-foreground text-xs leading-relaxed">
+                {org} · {date}
+              </span>
+            </span>
+            <ChevronDown
+              size={18}
+              aria-hidden="true"
+              className={`shrink-0 text-accent-foreground transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}
+            />
+          </button>
+        </h4>
+        <div id={panelId} className="timeline-details" aria-hidden={!expanded}>
+          <div>
+            <div className="px-4 pb-4">
+              <p className="font-body text-text text-[13px] leading-[1.7] mb-3 opacity-85 whitespace-pre-line">
+                {desc.trim()}
+              </p>
+              {modules && (
+                <ul className="mb-3 space-y-1.5 list-disc list-inside">
+                  {modules.map((m) => (
+                    <li
+                      key={m.title}
+                      className="font-body text-text text-[13px] leading-[1.6] opacity-85"
+                    >
+                      <span className="font-semibold text-white/90">{m.title}:</span>{' '}
+                      {m.desc}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="flex flex-wrap gap-1.5">
+                {tags.map((tag) => (
+                  <Tag
+                    key={tag}
+                    variant="outline"
+                    className="px-2.5 py-0.75 text-[11px]"
+                  >
+                    {tag}
+                  </Tag>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -215,7 +241,7 @@ function ColumnHeading({
   title: string;
 }) {
   return (
-    <div className="flex items-center gap-3 mb-8">
+    <div data-reveal="" className="flex items-center gap-3 mb-6">
       <div className="w-9 h-9 rounded-lg bg-accent/15 border border-accent/30 flex items-center justify-center">
         {icon}
       </div>
@@ -227,21 +253,17 @@ function ColumnHeading({
 export function Experience() {
   return (
     <section id="experience" className="bg-surface py-16 md:py-20">
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={viewportOnce}
-        variants={staggerContainer}
+      <div
         className="max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 w-full"
       >
         <SectionHeading
           title="Work Experience & Education"
-          subtitle="Where I've worked, studied and built"
+          subtitle="Professional experience and academic qualifications"
           spacing="mb-16"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <motion.div variants={staggerContainer}>
+          <div>
             <ColumnHeading
               title="Work Experience"
               icon={
@@ -254,7 +276,7 @@ export function Experience() {
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="text-accent"
+                  className="text-accent-foreground"
                 >
                   <rect x="2" y="7" width="20" height="14" rx="2" />
                   <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
@@ -264,9 +286,9 @@ export function Experience() {
             {experience.map((e, i) => (
               <TimelineCard key={i} {...e} />
             ))}
-          </motion.div>
+          </div>
 
-          <motion.div variants={staggerContainer}>
+          <div>
             <ColumnHeading
               title="Education"
               icon={
@@ -279,7 +301,7 @@ export function Experience() {
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="text-accent"
+                  className="text-accent-foreground"
                 >
                   <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                   <path d="M6 12v5c3 3 9 3 12 0v-5" />
@@ -289,9 +311,9 @@ export function Experience() {
             {education.map((e, i) => (
               <TimelineCard key={i} {...e} />
             ))}
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

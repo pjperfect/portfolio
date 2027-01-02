@@ -46,7 +46,7 @@ export function PortfolioShowcase() {
         <div className="p-4 sm:p-5">
           <header className="flex items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2">
-              <Images size={20} className="text-accent" />
+              <Images size={20} className="text-accent-foreground" />
               <h2
                 id="showcase-title"
                 className="font-display font-semibold text-white"

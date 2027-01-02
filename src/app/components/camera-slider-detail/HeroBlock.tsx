@@ -9,7 +9,7 @@ export function HeroBlock() {
         <Link
           to="/electrical-engineering"
           state={{ scrollToId: 'projects' }}
-          className="inline-flex items-center gap-2 text-accent font-body text-sm mb-6 no-underline transition-colors duration-200 hover:text-accent-light"
+          className="inline-flex items-center gap-2 text-accent-foreground font-body text-sm mb-6 no-underline transition-colors duration-200 hover:text-accent-light"
         >
           <ArrowLeft size={16} /> Back to Projects
         </Link>

@@ -336,7 +336,7 @@ export function MediaSlideshow({
               type="button"
               onClick={() => setUserPaused((p) => !p)}
               aria-label={userPaused ? 'Play slideshow' : 'Pause slideshow'}
-              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-accent/40 bg-transparent text-accent transition-colors duration-200 hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-light"
+              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-accent/40 bg-transparent text-accent-foreground transition-colors duration-200 hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-light"
             >
               {userPaused ? (
                 <Play size={13} fill="currentColor" aria-hidden="true" />

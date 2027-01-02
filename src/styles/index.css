@@ -11,6 +11,7 @@ img {
   --color-bg: #0d1117;
   --color-surface: #1a2b4a;
   --color-accent: #0d7377;
+  --color-accent-foreground: #38bfc4;
   --color-accent-light: #14a8ad;
   --color-accent-dark: #0a5f63;
   --color-text: #c9d1d9;
@@ -112,5 +113,84 @@ img {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep the navbar slot stable. The list remains mounted for its exit transition. */
+[data-profile-options] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0s 160ms;
+}
+[data-profile-options][data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+@keyframes profileNavEnter {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .profile-nav-slot > div { animation: profileNavEnter 180ms ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-profile-options] { transition: none; transform: none; }
+}
+
+/* Phone navigation and timeline disclosures */
+.portfolio-drawer {
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 360ms cubic-bezier(.22, .8, .25, 1), opacity 260ms ease, visibility 0s 360ms;
+  opacity: 0;
+}
+.portfolio-scrim {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 280ms ease, visibility 0s 280ms;
+}
+.portfolio-drawer[aria-hidden="false"],
+.portfolio-scrim[data-open="true"] {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.portfolio-drawer[aria-hidden="true"] [data-profile-options] { visibility: hidden; }
+.portfolio-drawer[aria-hidden="false"] { transform: translateX(0); opacity: 1; }
+.portfolio-scrim[data-open="true"] { opacity: 1; pointer-events: auto; }
+
+.timeline-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 300ms ease, opacity 200ms ease, visibility 0s 300ms;
+}
+.timeline-details > div { min-height: 0; overflow: hidden; }
+.timeline-details[aria-hidden="false"] {
+  visibility: visible;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-details { transition: none; }
+  /* Keep the drawer stationary and crossfade when reduced motion is on. */
+  .portfolio-drawer,
+  .portfolio-scrim {
+    transform: none;
+    opacity: 0;
+    transition: opacity 200ms ease, visibility 0s 200ms;
+    transition-duration: 200ms, 0s !important;
+  }
+  .portfolio-drawer[aria-hidden="false"],
+  .portfolio-scrim[data-open="true"] {
+    opacity: 1;
+    transition-delay: 0s;
   }
 }

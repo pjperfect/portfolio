@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
 import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import {
   creativeCategories as categories,
@@ -9,7 +8,6 @@ import {
   type CreativeItem as MediaItem,
 } from '@/config/media';
 import { SectionHeading } from './ui/SectionHeading';
-import { fadeUp, staggerContainer, viewportOnce } from './ui/motion';
 
 type Category = 'All' | ItemCategory;
 
@@ -70,11 +68,7 @@ export function CreativeWork() {
 
   return (
     <section id="creative-work" className="bg-bg py-16 md:py-20">
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={viewportOnce}
-        variants={staggerContainer}
+      <div
         className="max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 w-full"
       >
         <SectionHeading
@@ -83,8 +77,8 @@ export function CreativeWork() {
           spacing="mb-10"
         />
 
-        <motion.div
-          variants={fadeUp}
+        <div
+          data-reveal=""
           className="flex justify-start md:justify-center mb-12 overflow-x-auto gap-2.5 pb-2 px-4"
         >
           {tabs.map((tab) => (
@@ -94,21 +88,22 @@ export function CreativeWork() {
               className={`px-4.5 py-2 rounded-full border-[1.5px] border-accent font-body text-[13px] font-medium cursor-pointer whitespace-nowrap transition-all duration-200 ${
                 active === tab
                   ? 'bg-accent text-white'
-                  : 'bg-transparent text-accent'
+                  : 'bg-transparent text-accent-foreground'
               }`}
             >
               {tab}
             </button>
           ))}
-        </motion.div>
+        </div>
 
-        <motion.div
-          variants={fadeUp}
+        <div
+          data-gallery=""
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           {filtered.map((item) => (
             <button
               key={item.id}
+              data-reveal=""
               type="button"
               onClick={() => openLightbox(item.id)}
               aria-label={`Open ${item.title}`}
@@ -158,14 +153,14 @@ export function CreativeWork() {
               </div>
             </button>
           ))}
-        </motion.div>
+        </div>
 
         {filtered.length === 0 && (
           <p className="text-center text-text opacity-50 font-body pt-10">
             No items in this category yet.
           </p>
         )}
-      </motion.div>
+      </div>
 
       {lightboxItem && (
         <div

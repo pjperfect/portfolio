@@ -18,7 +18,7 @@ export function ProjectDetails() {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {details.map((detail) => (
           <div key={detail.label} className="py-4 border-b border-accent/20">
-            <p className="font-body text-[11px] text-accent uppercase tracking-wide mb-1.5 font-semibold">
+            <p className="font-body text-[11px] text-accent-foreground uppercase tracking-wide mb-1.5 font-semibold">
               {detail.label}
             </p>
             <p className="font-display text-base text-white font-bold">{detail.value}</p>

@@ -18,7 +18,7 @@ const hardware = [
 function TechCard({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="bg-bg border-t-[3px] border-accent rounded-lg p-7">
-      <h3 className="font-display font-bold text-accent text-base mb-5">{title}</h3>
+      <h3 className="font-display font-bold text-accent-foreground text-base mb-5">{title}</h3>
       <div className="flex flex-wrap gap-2">
         {items.map((item) => (
           <Tag key={item} variant="outline">

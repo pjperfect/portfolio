@@ -8,7 +8,7 @@ export function BackNav() {
         <Link
           to="/electrical-engineering"
           state={{ scrollToId: 'projects' }}
-          className="inline-flex items-center gap-2 text-accent font-body text-[15px] no-underline transition-colors duration-200 hover:text-accent-light"
+          className="inline-flex items-center gap-2 text-accent-foreground font-body text-[15px] no-underline transition-colors duration-200 hover:text-accent-light"
         >
           <ArrowLeft size={18} /> Back to Projects
         </Link>

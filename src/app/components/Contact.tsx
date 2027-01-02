@@ -1,11 +1,9 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
 import emailjs from '@emailjs/browser';
-import { Mail, Send, MapPin } from 'lucide-react';
+import { Mail, Send } from 'lucide-react';
 import { WhatsAppIcon } from './icons/WhatsAppIcon';
 import { contact, emailHref } from '@/config/contact';
 import { SectionHeading } from './ui/SectionHeading';
-import { fadeUp, staggerContainer, viewportOnce } from './ui/motion';
 import { GitHubIcon } from './icons/GitHubIcon';
 import { LinkedInIcon } from './icons/LinkedInIcon';
 
@@ -40,7 +38,7 @@ const inputBase =
   'w-full px-3.5 py-[11px] bg-surface border-[1.5px] border-accent/20 rounded-lg text-text font-body text-sm outline-none transition-all duration-200 box-border focus:border-accent focus:shadow-[0_0_0_3px_rgba(13,115,119,0.12)]';
 const labelStyle = 'block font-body text-xs text-text-dim mb-1.5 tracking-wide';
 
-export function Contact({ surface = false }: { surface?: boolean }) {
+export function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [honeypot, setHoneypot] = useState('');
   const [sent, setSent] = useState(false);
@@ -106,72 +104,51 @@ export function Contact({ surface = false }: { surface?: boolean }) {
   };
 
   return (
-    <section id="contact" className={`${surface ? 'bg-surface' : 'bg-bg'} py-16 md:py-20`}>
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={viewportOnce}
-        variants={staggerContainer}
+    <section id="contact" className="bg-bg py-16 md:py-20">
+      <div
         className="max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 w-full"
       >
         <SectionHeading
           title="Contact"
           subtitle="Let's work together"
-          spacing="mb-5"
+          align="center"
+          spacing="mb-10"
         />
-        <motion.p
-          variants={fadeUp}
-          className="font-body text-text text-center mb-2 opacity-70 text-[15px]"
-        >
-          Open to junior software engineering roles, freelance projects and
-          collaborations — local and remote.
-        </motion.p>
-        <motion.div
-          variants={fadeUp}
-          className="flex items-center justify-center gap-1.5 mb-14"
-        >
-          <MapPin size={13} className="text-accent" />
-          <span className="font-body text-[13px] text-accent">
-            {contact.location}
-          </span>
-        </motion.div>
 
-        <motion.div
-          variants={staggerContainer}
+        <div
           className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12"
         >
           {cards.map((c) => (
-            <motion.div key={c.label} variants={fadeUp}>
+            <div key={c.label} data-reveal="">
               <a
                 href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex flex-col items-center gap-2.5 bg-surface rounded-[10px] px-5 py-6 no-underline border border-accent/15 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_8px_32px_rgba(13,115,119,0.2)] hover:border-accent/40"
               >
-                <span className="w-11.5 h-11.5 rounded-[10px] bg-accent/12 border border-accent/25 flex items-center justify-center text-accent">
+                <span className="w-11.5 h-11.5 rounded-[10px] bg-accent/12 border border-accent/25 flex items-center justify-center text-accent-foreground">
                   {c.icon}
                 </span>
                 <p className="font-display font-bold text-white text-sm">
                   {c.label}
                 </p>
-                <p className="font-body text-accent text-xs text-center">
+                <p className="font-body text-accent-foreground text-xs text-center">
                   {c.value}
                 </p>
               </a>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
-        <motion.div variants={fadeUp} className="flex items-center gap-4 mb-10">
+        <div data-reveal="" className="flex items-center gap-4 mb-10">
           <div className="flex-1 h-px bg-accent/15" />
           <span className="font-body text-xs text-text-dim whitespace-nowrap">
             or send a message directly
           </span>
           <div className="flex-1 h-px bg-accent/15" />
-        </motion.div>
+        </div>
 
-        <motion.form
-          variants={fadeUp}
+        <form
           onSubmit={handleSubmit}
           className="flex flex-col gap-4.5 max-w-230 w-full mx-auto"
         >
@@ -239,8 +216,8 @@ export function Contact({ surface = false }: { surface?: boolean }) {
               {sent ? 'Message Sent!' : sending ? 'Sending…' : 'Send Message'}
             </button>
           </div>
-        </motion.form>
-      </motion.div>
+        </form>
+      </div>
     </section>
   );
 }

@@ -4,7 +4,7 @@ import { twMerge } from 'tailwind-merge';
 type TagVariant = 'outline' | 'subtle' | 'award';
 
 const variantClasses: Record<TagVariant, string> = {
-  outline: 'border border-accent/40 bg-accent/5 text-accent px-3 py-1 text-xs',
+  outline: 'border border-accent/40 bg-accent/5 text-accent-foreground px-3 py-1 text-xs',
   subtle:
     'border border-transparent bg-text/8 text-text px-2.5 py-1 text-xs cursor-default transition-colors duration-200 hover:bg-accent hover:text-white',
   award:

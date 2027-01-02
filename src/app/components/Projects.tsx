@@ -165,7 +165,7 @@ function FeaturedLinks({
           target="_blank"
           rel="noopener noreferrer"
           title="GitHub"
-          className="flex items-center gap-1.5 px-4 py-2 border-[1.5px] border-accent/40 rounded-lg text-text font-body text-[13px] no-underline transition-all duration-200 hover:border-accent hover:text-accent"
+          className="flex items-center gap-1.5 px-4 py-2 border-[1.5px] border-accent/40 rounded-lg text-text font-body text-[13px] no-underline transition-all duration-200 hover:border-accent hover:text-accent-foreground"
         >
           <GitHubIcon size={15} /> Code
         </a>
@@ -200,7 +200,7 @@ function ProjectLinks({
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="flex items-center gap-1.5 text-text-dim text-[13px] font-body no-underline transition-colors duration-200 hover:text-accent"
+          className="flex items-center gap-1.5 text-text-dim text-[13px] font-body no-underline transition-colors duration-200 hover:text-accent-foreground"
         >
           <GitHubIcon size={15} /> Code
         </a>
@@ -211,7 +211,7 @@ function ProjectLinks({
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="flex items-center gap-1.5 text-text-dim text-[13px] font-body no-underline transition-colors duration-200 hover:text-accent"
+          className="flex items-center gap-1.5 text-text-dim text-[13px] font-body no-underline transition-colors duration-200 hover:text-accent-foreground"
         >
           <ExternalLink size={15} /> Live Demo
         </a>
@@ -243,13 +243,13 @@ function ProjectCard({ project }: { project: Project }) {
           />
           <div className="flex items-start justify-between flex-wrap gap-4 mb-1">
             <div>
-              <span className="inline-block px-2.5 py-0.75 bg-accent/18 border border-accent/40 rounded-full text-accent font-body text-[11px] font-semibold tracking-wide mb-3">
+              <span className="inline-block px-2.5 py-0.75 bg-accent/18 border border-accent/40 rounded-full text-accent-foreground font-body text-[11px] font-semibold tracking-wide mb-3">
                 Featured Project
               </span>
               <h3 className="font-display font-extrabold text-white text-[28px] mb-1 leading-[1.1]">
                 {project.title}
               </h3>
-              <p className="font-body text-accent text-sm font-medium mb-4">
+              <p className="font-body text-accent-foreground text-sm font-medium mb-4">
                 {project.subtitle}
               </p>
             </div>
@@ -279,7 +279,7 @@ function ProjectCard({ project }: { project: Project }) {
           <h3 className="font-display font-bold text-white text-[17px] mb-1 leading-tight">
             {project.title}
           </h3>
-          <p className="font-body text-accent text-xs mb-3.5 font-medium">
+          <p className="font-body text-accent-foreground text-xs mb-3.5 font-medium">
             {project.subtitle}
           </p>
           <p className="font-body text-text text-[13px] leading-[1.75] mb-5 flex-1 opacity-85">
@@ -298,7 +298,7 @@ function ProjectCard({ project }: { project: Project }) {
           </div>
 
           {project.detailPage ? (
-            <div className="flex items-center gap-1.5 text-accent font-body text-[13px] font-semibold mt-auto">
+            <div className="flex items-center gap-1.5 text-accent-foreground font-body text-[13px] font-semibold mt-auto">
               View Case Study <ArrowRight size={14} />
             </div>
           ) : (
@@ -315,22 +315,24 @@ export function Projects({ profile }: { profile: Profile }) {
     (project) => project.profile === profile.id
   );
   return (
-    <section id="projects" className="bg-bg py-16 md:py-20">
+    <section key={profile.id} id="projects" className="bg-bg py-16 md:py-20">
       <div
         className="max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 w-full"
       >
-        <SectionHeading
-          title={profile.navigation.find((item) => item.sectionId === 'projects')?.label ?? 'Projects'}
-          subtitle="Selected projects and practical work"
-          align="left"
-        />
+        <div>
+          <SectionHeading
+            title={profile.navigation.find((item) => item.sectionId === 'projects')?.label ?? 'Projects'}
+            subtitle="Selected projects and practical work"
+            align="left"
+          />
+        </div>
 
         <div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-12 gap-5"
         >
           {filteredProjects.map((project) => (
             <div
-              key={project.title}
+              key={project.title} data-reveal=""
               className={project.span}
             >
               {project.detailPage ? (

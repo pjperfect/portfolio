@@ -120,7 +120,7 @@ export function Hero({ profile }: HeroProps) {
       <div className="relative z-10 max-w-[clamp(80rem,84vw,96rem)] mx-auto px-6 pt-24 pb-12 lg:pb-20 w-full flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
         <div className="flex-1 min-w-0 w-full order-2 lg:order-1 text-center lg:text-left">
           <h1 className="font-display font-extrabold text-white leading-[1.08] mb-3 text-[42px] lg:text-[clamp(3.25rem,4.5vw,4.5rem)]">
-            Philip <span className="text-accent">Olembo</span>
+            Philip <span className="text-accent-foreground">Olembo</span>
           </h1>
 
           <div className="flex items-center justify-center lg:justify-start gap-2 text-text-dim font-body text-sm mb-4">
@@ -144,7 +144,7 @@ export function Hero({ profile }: HeroProps) {
               aria-disabled={!profile.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-7 py-3.5 border-[1.5px] border-accent/50 rounded-lg text-accent font-body text-[15px] font-semibold no-underline transition-all duration-200 hover:bg-accent/10 hover:border-accent"
+              className="flex items-center gap-2 px-7 py-3.5 border-[1.5px] border-accent/50 rounded-lg text-accent-foreground font-body text-[15px] font-semibold no-underline transition-all duration-200 hover:bg-accent/10 hover:border-accent"
             >
               <Download size={15} /> {profile.cvLabel}
             </a>
@@ -158,7 +158,7 @@ export function Hero({ profile }: HeroProps) {
                 title={label}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full border-[1.5px] border-accent/35 flex items-center justify-center text-text-dim no-underline transition-all duration-200 hover:border-accent hover:text-accent hover:bg-accent/10 hover:-translate-y-0.5"
+                className="w-10 h-10 rounded-full border-[1.5px] border-accent/35 flex items-center justify-center text-text-dim no-underline transition-all duration-200 hover:border-accent hover:text-accent-foreground hover:bg-accent/10 hover:-translate-y-0.5"
               >
                 {icon}
               </a>
@@ -183,9 +183,9 @@ export function Hero({ profile }: HeroProps) {
       </div>
 
       <button
-        onClick={() => scrollToId('about')}
-        aria-label="Scroll to About section"
-        className="hidden lg:flex absolute z-20 bottom-8 left-1/2 -translate-x-1/2 bg-transparent border-[1.5px] border-accent/30 rounded-full text-accent cursor-pointer px-4.5 py-2 items-center gap-1.5 font-body text-[11px] tracking-[1.5px] uppercase transition-all duration-200 animate-fade-float hover:bg-accent/10 hover:border-accent"
+        onClick={() => scrollToId(profile.id === 'creative' ? 'freelance' : 'projects')}
+        aria-label="Scroll to featured work"
+        className="hidden lg:flex absolute z-20 bottom-8 left-1/2 -translate-x-1/2 bg-transparent border-[1.5px] border-accent/30 rounded-full text-accent-foreground cursor-pointer px-4.5 py-2 items-center gap-1.5 font-body text-[11px] tracking-[1.5px] uppercase transition-all duration-200 animate-fade-float hover:bg-accent/10 hover:border-accent"
       >
         Scroll
       </button>
